@@ -750,7 +750,18 @@
     .team-toggle[aria-expanded="true"] .txt small { color:rgba(234,247,210,.6); }
     .team-toggle[aria-expanded="true"] .chev { background:rgba(163,230,53,.12); border-color:rgba(163,230,53,.4); }
     .team-toggle[aria-expanded="true"] .stack img, .team-toggle[aria-expanded="true"] .stack i { border-color:#0b1713; }
-    @media (max-width:520px) { .team-toggle-wrap { display:block; } .team-toggle { width:100%; gap:.6rem; padding-inline:.5rem; } .team-toggle .txt { flex:1; } .team-toggle .txt b { font-size:.95rem; } .team-toggle .txt small { font-size:.54rem; letter-spacing:.1em; } .team-toggle .mark { height:40px; width:40px; } .team-toggle .stack img, .team-toggle .stack i { height:28px; width:28px; margin-inline-start:-9px; } .team-toggle .stack img:nth-of-type(n+5), .team-toggle .more-d { display:none !important; } .team-toggle .more-m { display:grid !important; } .team-toggle .chev { height:32px; width:32px; } }
+    @media (max-width:520px) { .team-toggle-wrap { display:block; } .team-toggle { width:100%; gap:.55rem; padding-inline:.5rem; } .team-toggle .txt { flex:1 1 auto; } .team-toggle .txt b { font-size:.95rem; } .team-toggle .txt small { font-size:.54rem; letter-spacing:.1em; } .team-toggle .mark { height:40px; width:40px; } .team-toggle .stack { margin-inline-start:auto; } .team-toggle .stack img, .team-toggle .stack i { height:28px; width:28px; margin-inline-start:-9px; } .team-toggle .chev { height:32px; width:32px; } }
+    .team-toggle .more-m { display:none !important; }
+    .team-toggle .stack i { direction:ltr; unicode-bidi:isolate; }
+    .team-toggle .txt { min-width:0; }
+    .team-toggle .stack { min-width:0; }
+    /* idle wave on the photo stack + click ripple */
+    @keyframes team-wave { 0%,60%,100% { transform:translateY(0); } 30% { transform:translateY(-3px); } }
+    .team-toggle[aria-expanded="false"] .stack img { animation:team-wave 3.6s ease-in-out infinite; animation-delay:calc(var(--k,0) * 110ms + 1.2s); }
+    .team-toggle .rip { position:absolute; z-index:0; border-radius:50%; pointer-events:none; background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 70%); transform:scale(0); opacity:.9; animation:team-rip .75s cubic-bezier(.16,1,.3,1) forwards; }
+    @keyframes team-rip { to { transform:scale(1); opacity:0; } }
+    .team-toggle[aria-expanded="true"] .chev { transition-timing-function:cubic-bezier(.34,1.8,.5,1); }
+    @media (prefers-reduced-motion: reduce) { .team-toggle[aria-expanded="false"] .stack img { animation:none !important; } .team-toggle .rip { display:none; } }
     .hero-enter { animation: rise-in .9s cubic-bezier(.2,.7,.2,1) both; }
     .hero-enter-delay { animation: rise-in 1s .16s cubic-bezier(.2,.7,.2,1) both; }
     .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay:var(--reveal-delay, 0ms); }
@@ -1061,6 +1072,32 @@
       cards.forEach((c, i) => { c.style.setProperty('--i', i); c.style.setProperty('--r', n - 1 - i); });
       toggle.querySelectorAll('.stack img, .stack i').forEach((el, k) => el.style.setProperty('--k', k));
       const isOpen = () => panel.classList.contains('is-open') && !panel.classList.contains('is-closing');
+      /* fit: drop photos until the label is never covered, so no overlap in EN/AR at any width */
+      const imgs = [...toggle.querySelectorAll('.stack img')];
+      const badge = toggle.querySelector('.stack .more-d');
+      const txtEl = toggle.querySelector('.txt');
+      function fit() {
+        let v = window.innerWidth > 520 ? imgs.length : 4;
+        for (;;) {
+          imgs.forEach((im, i) => { im.style.display = i < v ? '' : 'none'; });
+          if (badge) { const tx = '+' + (n - v); if (badge.textContent !== tx) badge.textContent = tx; badge.style.display = v === 0 ? 'none' : ''; }
+          const over = txtEl.scrollWidth > txtEl.clientWidth + 1;
+          if (!over || v === 0) break;
+          v--;
+        }
+      }
+      fit();
+      window.addEventListener('resize', fit);
+      window.addEventListener('load', fit);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+      new MutationObserver(() => requestAnimationFrame(fit)).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+      new MutationObserver(() => requestAnimationFrame(fit)).observe(txtEl, { childList: true, subtree: true, characterData: true });
+      toggle.addEventListener('pointerdown', (e) => {
+        const r = toggle.getBoundingClientRect(), d = Math.max(r.width, 120) * 1.6;
+        const el = document.createElement('span'); el.className = 'rip';
+        el.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+        toggle.appendChild(el); setTimeout(() => el.remove(), 800);
+      });
       function paint(swap) {
         const open = isOpen();
         label.textContent = TEXT[lang()][open ? 'hide' : 'show'];
