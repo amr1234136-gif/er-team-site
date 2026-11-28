@@ -598,7 +598,17 @@
     <section id="team" class="scroll-mt-24 border-y border-white/[.06] bg-[#0a1412] px-5 py-24 sm:px-8 sm:py-32">
       <div class="mx-auto max-w-7xl">
         <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end"><div><p class="section-kicker">02 / The people</p><h2 class="section-title max-w-2xl" data-i18n-html="team">Meet the minds behind <span class="text-leaf">the energy.</span></h2></div><p class="max-w-sm text-sm leading-6 text-muted">A team of curious engineers, building a shared vision one experiment at a time.</p></div>
-        <div id="team-grid" class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="team-toggle-wrap">
+          <button type="button" id="team-toggle" class="team-toggle" aria-expanded="false" aria-controls="team-panel">
+            <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16.5 14.2c2.6.2 4.5 2.4 4.5 5.1"/></svg></span>
+            <span class="txt"><b data-team-label>Meet the team</b><small data-team-count>15 members</small></span>
+            <span class="stack" aria-hidden="true"><img src="images/team-01.webp" alt="" width="38" height="38" decoding="async"><img src="images/team-02.webp" alt="" width="38" height="38" decoding="async"><img src="images/team-03.webp" alt="" width="38" height="38" decoding="async"><img src="images/team-04.webp" alt="" width="38" height="38" decoding="async"><img src="images/team-05.webp" alt="" width="38" height="38" decoding="async"><img src="images/team-06.webp" alt="" width="38" height="38" decoding="async"><i class="more-d">+9</i><i class="more-m">+11</i></span>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+        </div>
+        <div id="team-panel" class="team-panel">
+          <div>
+            <div id="team-grid" class="grid gap-4 pt-12 sm:grid-cols-2 lg:grid-cols-4">
           <!-- TEAM MEMBER TEMPLATE: replace data, initials and the image-slot content with <img src="images/team-01.webp" alt="Name" class="h-full w-full object-cover"> -->
           <article class="team-card"><div class="image-slot relative aspect-[.78/1] overflow-hidden rounded-xl border border-white/[.07]"><img src="images/team-01.webp" alt="Mahmoud Behery, team leader and systems integration engineer" class="h-full w-full object-cover" width="520" height="696" decoding="async" / loading="lazy" decoding="async"></div><div class="mt-4 flex items-start justify-between gap-3"><div><h3 class="font-display text-lg font-semibold">Mahmoud <span class="text-white/35">Behery</span></h3><p class="mt-1 text-xs text-leaf">Team leader · Systems Integration Engineer</p></div><span class="text-white/30">↗</span></div><p class="mt-3 text-sm leading-6 text-muted">Leading the team and integrating the project system.</p></article>
           <article class="team-card"><div class="image-slot relative aspect-[.78/1] overflow-hidden rounded-xl border border-white/[.07]"><img src="images/team-02.webp" alt="Amr Abdelhamid, research and development engineer and social media manager" class="h-full w-full object-cover" width="520" height="693" decoding="async" / loading="lazy" decoding="async"></div><div class="mt-4 flex items-start justify-between gap-3"><div><h3 class="font-display text-lg font-semibold">Amr <span class="text-white/35">Abdelhamid</span></h3><p class="mt-1 text-xs text-leaf">Research &amp; Development Engineer · Social Media Manager</p></div><span class="text-white/30">↗</span></div><p class="mt-3 text-sm leading-6 text-muted">Driving research and development while sharing the team progress and ideas.</p></article>
@@ -615,8 +625,10 @@
           <article class="team-card"><div class="image-slot relative aspect-[.78/1] overflow-hidden rounded-xl border border-white/[.07]"><img src="images/team-13.webp" alt="Abdulrahman Mousleh, calculations and design engineer" class="h-full w-full object-cover" width="520" height="667" decoding="async" / loading="lazy" decoding="async"></div><div class="mt-4 flex items-start justify-between gap-3"><div><h3 class="font-display text-lg font-semibold">Abdulrahman <span class="text-white/35">Mousleh</span></h3><p class="mt-1 text-xs text-leaf">Calculations &amp; Design Engineer</p></div><span class="text-white/30">↗</span></div><p class="mt-3 text-sm leading-6 text-muted">Working on engineering calculations and design for the hybrid renewable energy system.</p></article>
           <article class="team-card"><div class="image-slot relative aspect-[.78/1] overflow-hidden rounded-xl border border-white/[.07]"><img src="images/team-14.webp" alt="Hamdy Elsayed, research and development engineer" class="h-full w-full object-cover" width="520" height="650" decoding="async" / loading="lazy" decoding="async"></div><div class="mt-4 flex items-start justify-between gap-3"><div><h3 class="font-display text-lg font-semibold">Hamdy <span class="text-white/35">Elsayed</span></h3><p class="mt-1 text-xs text-amber-200">Research &amp; Development Engineer</p></div><span class="text-white/30">↗</span></div><p class="mt-3 text-sm leading-6 text-muted">Researching and developing ideas that advance the hybrid renewable energy project.</p></article>
           <article class="team-card"><div class="image-slot relative aspect-[.78/1] overflow-hidden rounded-xl border border-white/[.07]"><img src="images/team-15.webp" alt="Fares Yousry, modeling and simulation engineer" class="h-full w-full object-cover" width="520" height="651" decoding="async" / loading="lazy" decoding="async"></div><div class="mt-4 flex items-start justify-between gap-3"><div><h3 class="font-display text-lg font-semibold">Fares <span class="text-white/35">Yousry</span></h3><p class="mt-1 text-xs text-amber-200">Modeling &amp; Simulation Engineer</p></div><span class="text-white/30">↗</span></div><p class="mt-3 text-sm leading-6 text-muted">Building models and simulations to evaluate and improve the hybrid energy system.</p></article>
+            </div>
+            <!-- Add additional member cards inside #team-grid using the same .team-card structure. -->
+          </div>
         </div>
-        <!-- Add additional member cards inside #team-grid using the same .team-card structure. -->
       </div>
     </section>
 
@@ -664,6 +676,45 @@
     .hero-glow { animation: glow-breathe 12s ease-in-out infinite alternate; }
     .team-card img { transition: transform .65s cubic-bezier(.2,.7,.2,1); }
     .team-card:hover img { transform: scale(1.045); }
+    /* Team members stay folded until the visitor asks for them */
+    .team-toggle-wrap { margin-top:2.75rem; display:flex; }
+    @keyframes team-glow { 0%,100% { box-shadow:0 0 0 1px rgba(163,230,53,.25), 0 14px 44px -10px rgba(163,230,53,.5), inset 0 1px 0 rgba(255,255,255,.55); } 50% { box-shadow:0 0 0 6px rgba(163,230,53,.1), 0 18px 54px -8px rgba(163,230,53,.8), inset 0 1px 0 rgba(255,255,255,.55); } }
+    @keyframes team-shine { 0%,55% { transform:translateX(-130%); } 100% { transform:translateX(130%); } }
+    @keyframes team-ring { 0% { transform:scale(.88); opacity:.9; } 100% { transform:scale(1.35); opacity:0; } }
+    .team-toggle { position:relative; isolation:isolate; overflow:hidden; display:inline-flex; align-items:center; gap:1rem; padding:.6rem .6rem .6rem .7rem; border:1px solid rgba(190,242,100,.9); border-radius:999px; background:linear-gradient(135deg,#bef264 0%,#a3e635 45%,#4ade80 100%); color:#06110c; text-align:start; cursor:pointer; box-shadow:0 0 0 1px rgba(163,230,53,.25), 0 14px 44px -10px rgba(163,230,53,.55), inset 0 1px 0 rgba(255,255,255,.55); transition:transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s, background .5s, color .5s, border-color .5s; animation:team-glow 3.2s ease-in-out infinite; }
+    .team-toggle::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%); transform:translateX(-130%); animation:team-shine 4.5s ease-in-out 1s infinite; }
+    .team-toggle:hover { transform:translateY(-3px) scale(1.015); }
+    .team-toggle:active { transform:translateY(0) scale(.98); }
+    .team-toggle:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+    .team-toggle .mark { position:relative; flex:none; display:grid; place-items:center; height:46px; width:46px; border-radius:999px; background:#07100f; color:#a3e635; box-shadow:inset 0 0 0 1px rgba(163,230,53,.35); }
+    .team-toggle .mark::before { content:""; position:absolute; inset:-5px; border-radius:inherit; border:1.5px solid rgba(7,16,15,.5); animation:team-ring 2.4s ease-out infinite; }
+    .team-toggle .mark svg { height:24px; width:24px; }
+    .team-toggle .txt { display:flex; flex-direction:column; line-height:1.15; padding-inline-end:.35rem; min-width:0; }
+    .team-toggle .txt b { font-family:'Space Grotesk',sans-serif; font-size:1.05rem; font-weight:700; letter-spacing:-.015em; white-space:nowrap; }
+    .team-toggle .txt small { margin-top:.28rem; font-family:'DM Mono',monospace; font-size:.62rem; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:rgba(6,17,12,.62); white-space:nowrap; }
+    .team-toggle .stack { flex:none; display:flex; align-items:center; padding-inline-start:.15rem; }
+    .team-toggle .stack img, .team-toggle .stack i { height:38px; width:38px; border-radius:999px; object-fit:cover; object-position:top; border:2px solid #07100f; margin-inline-start:-11px; box-shadow:0 3px 8px -3px rgba(6,17,12,.6); transition:margin .5s cubic-bezier(.16,1,.3,1); }
+    .team-toggle .stack > :first-child { margin-inline-start:0; }
+    .team-toggle .stack i { display:grid; place-items:center; font-style:normal; font-family:'DM Mono',monospace; font-size:.64rem; font-weight:600; background:#07100f; color:#bef264; }
+    .team-toggle .more-m { display:none !important; }
+    .team-toggle:hover .stack img, .team-toggle:hover .stack i { margin-inline-start:-6px; }
+    .team-toggle:hover .stack > :first-child { margin-inline-start:0; }
+    .team-toggle .chev { flex:none; display:grid; place-items:center; height:38px; width:38px; border-radius:999px; background:rgba(7,16,15,.12); border:1px solid rgba(7,16,15,.25); transition:transform .8s cubic-bezier(.16,1,.3,1), background-color .4s; }
+    .team-toggle .chev svg { height:16px; width:16px; }
+    .team-toggle:hover .chev { background:#07100f; color:#a3e635; }
+    .team-toggle[aria-expanded="true"] .chev { transform:rotate(180deg); }
+    .team-toggle[aria-expanded="true"] { background:linear-gradient(135deg,rgba(163,230,53,.14),rgba(74,222,128,.06)); color:#eaf7d2; border-color:rgba(163,230,53,.65); animation:none; box-shadow:0 0 0 1px rgba(163,230,53,.15), 0 10px 34px -14px rgba(163,230,53,.45); }
+    .team-toggle[aria-expanded="true"]::after, .team-toggle[aria-expanded="true"] .mark::before { animation:none; opacity:0; }
+    .team-toggle[aria-expanded="true"] .mark { background:#a3e635; color:#07100f; }
+    .team-toggle[aria-expanded="true"] .txt small { color:rgba(234,247,210,.6); }
+    .team-toggle[aria-expanded="true"] .chev { background:rgba(163,230,53,.12); border-color:rgba(163,230,53,.4); }
+    .team-toggle[aria-expanded="true"] .stack img, .team-toggle[aria-expanded="true"] .stack i { border-color:#0b1713; }
+    @media (max-width:520px) { .team-toggle-wrap { display:block; } .team-toggle { width:100%; gap:.6rem; padding-inline:.5rem; } .team-toggle .txt { flex:1; } .team-toggle .txt b { font-size:.95rem; } .team-toggle .txt small { font-size:.54rem; letter-spacing:.1em; } .team-toggle .mark { height:40px; width:40px; } .team-toggle .stack img, .team-toggle .stack i { height:28px; width:28px; margin-inline-start:-9px; } .team-toggle .stack img:nth-of-type(n+5), .team-toggle .more-d { display:none !important; } .team-toggle .more-m { display:grid !important; } .team-toggle .chev { height:32px; width:32px; } }
+    @media (prefers-reduced-motion: reduce) { .team-toggle, .team-toggle::after, .team-toggle .mark::before { animation:none !important; } .team-panel, .team-toggle, .team-toggle .chev { transition:none !important; } }
+    .team-panel { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows 1s cubic-bezier(.16,1,.3,1), opacity .6s ease; }
+    .team-panel > div { min-height:0; overflow:hidden; }
+    .team-panel.is-open { grid-template-rows:1fr; opacity:1; }
+    .team-panel:not(.is-open) { visibility:hidden; transition:grid-template-rows 1s cubic-bezier(.16,1,.3,1), opacity .5s ease, visibility 0s 1s; }
     .hero-enter { animation: rise-in .9s cubic-bezier(.2,.7,.2,1) both; }
     .hero-enter-delay { animation: rise-in 1s .16s cubic-bezier(.2,.7,.2,1) both; }
     .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay:var(--reveal-delay, 0ms); }
@@ -956,6 +1007,40 @@
       revealTargets.forEach(item => item.classList.add('is-visible'));
     }
   
+    // Team members: folded by default, opened and closed with one button.
+    (function () {
+      const toggle = document.getElementById('team-toggle');
+      const panel = document.getElementById('team-panel');
+      if (!toggle || !panel) return;
+      const label = toggle.querySelector('[data-team-label]');
+      const count = toggle.querySelector('[data-team-count]');
+      const cards = [...panel.querySelectorAll('.team-card')];
+      const TEXT = {
+        en: { show: 'Meet the team', hide: 'Hide the team', n: cards.length + ' members' },
+        ar: { show: 'تعرّف على الفريق', hide: 'إخفاء الفريق', n: cards.length + ' عضوًا' }
+      };
+      const lang = () => document.documentElement.lang === 'ar' ? 'ar' : 'en';
+      let timer = 0;
+      function paint() {
+        const open = panel.classList.contains('is-open');
+        label.textContent = TEXT[lang()][open ? 'hide' : 'show'];
+        count.textContent = TEXT[lang()].n;
+        toggle.setAttribute('aria-expanded', String(open));
+      }
+      toggle.addEventListener('click', () => {
+        clearTimeout(timer);
+        const open = panel.classList.toggle('is-open');
+        paint();
+        if (open) {
+          cards.forEach((c, i) => { c.style.setProperty('--reveal-delay', (160 + i * 60) + 'ms'); c.classList.add('is-visible'); });
+        } else {
+          timer = setTimeout(() => cards.forEach(c => c.classList.remove('is-visible')), 1000);
+        }
+      });
+      window.addEventListener('er-lang-change', paint);
+      paint();
+    })();
+
     // Scroll progress bar + count-up numbers.
     (function () {
       const bar = document.getElementById('scroll-progress');
