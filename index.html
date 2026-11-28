@@ -26,7 +26,7 @@
     .glass { background: linear-gradient(145deg, rgba(20,36,31,.86), rgba(10,20,18,.76)); backdrop-filter: blur(14px); }
     .image-slot { background: radial-gradient(circle at 50% 35%, rgba(163,230,53,.17), transparent 55%), #13221d; }
     .timeline-line { background: linear-gradient(to bottom, #a3e635, rgba(163,230,53,.08)); }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    @media (prefers-reduced-motion: reduce) { *:not(#team-panel):not(#team-panel *):not(.team-toggle):not(.team-toggle *), *:not(#team-panel):not(#team-panel *):not(.team-toggle):not(.team-toggle *)::before, *:not(#team-panel):not(#team-panel *):not(.team-toggle):not(.team-toggle *)::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
   </style>
   <style>
     /* Branded promo screen. Copy and animated model use separate columns, so neither can cover the other. */
@@ -677,6 +677,47 @@
     .team-card img { transition: transform .65s cubic-bezier(.2,.7,.2,1); }
     .team-card:hover img { transform: scale(1.045); }
     /* Team members stay folded until the visitor asks for them */
+    /* ===== Team reveal choreography ===== */
+    :root { --spring:cubic-bezier(.34,1.4,.64,1); --ease-out:cubic-bezier(.16,1,.3,1); --ease-in:cubic-bezier(.5,0,.75,0); }
+    @supports (transition-timing-function:linear(0,1)) { :root { --spring:linear(0.0, 0.0227, 0.0827, 0.1689, 0.2716, 0.3826, 0.4952, 0.6041, 0.7055, 0.7966, 0.8758, 0.9423, 0.9963, 1.0381, 1.0688, 1.0895, 1.1016, 1.1065, 1.1057, 1.1005, 1.0921, 1.0816, 1.0699, 1.0579, 1.0461, 1.0349, 1.0248, 1.0159, 1.0084, 1.0022, 0.9973, 0.9936, 0.9911, 0.9895, 0.9887, 0.9886, 0.989, 0.9898, 0.9909, 0.9921, 0.9934, 0.9947, 0.9959, 0.997, 0.998, 0.9989, 0.9996, 1.0001, 1); } }
+    .team-panel { display:grid; grid-template-rows:0fr; transition:grid-template-rows 1.15s var(--ease-out); }
+    .team-panel > div { min-height:0; overflow:hidden; }
+    .team-panel.is-open { grid-template-rows:1fr; }
+    .team-panel:not(.is-open) { visibility:hidden; transition:grid-template-rows .95s cubic-bezier(.65,0,.35,1), visibility 0s .95s; }
+    #team-panel .team-card, #team-panel .team-card.reveal, #team-panel .team-card.reveal:not(.is-visible), #team-panel .team-card.reveal:nth-child(even):not(.is-visible) { opacity:1; transform:none; transition:border-color .2s, transform .35s var(--ease-out); transition-delay:0s; }
+    #team-panel .team-card.reveal:not(.is-visible) .image-slot img, #team-panel .team-card.reveal:nth-child(even):not(.is-visible) .image-slot img { clip-path:inset(0); transform:none; }
+    #team-panel .team-card.is-visible .image-slot::before, #team-panel .team-card:nth-child(even).is-visible .image-slot::before { animation:none; }
+    @keyframes team-in { from { opacity:0; transform:translate3d(0,64px,0) scale(.9); filter:blur(14px); } 60% { filter:blur(0); } to { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); } }
+    @keyframes team-out { from { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); } to { opacity:0; transform:translate3d(0,-26px,0) scale(.94); filter:blur(8px); } }
+    @keyframes team-img-in { from { transform:scale(1.28); } to { transform:scale(1); } }
+    @keyframes team-soft-in { from { opacity:0; transform:translate3d(0,14px,0); } to { opacity:1; transform:none; } }
+    @keyframes team-soft-out { to { opacity:0; transform:translate3d(0,-8px,0); } }
+    #team-panel.is-open .team-card { animation:team-in .95s var(--ease-out) backwards; animation-delay:calc(var(--i,0) * 55ms + 160ms); will-change:transform,opacity,filter; }
+    #team-panel.is-open .team-card .image-slot img { animation:team-img-in 1.4s var(--ease-out) backwards; animation-delay:calc(var(--i,0) * 55ms + 160ms); }
+    #team-panel.is-open .team-card .image-slot::before { animation:photo-scan 1.2s cubic-bezier(.5,0,.2,1) 1 backwards; animation-delay:calc(var(--i,0) * 55ms + 520ms); }
+    #team-panel.is-open .team-card:nth-child(even) .image-slot::before { animation-name:photo-scan-r; }
+    #team-panel.is-closing .team-card { animation:team-out .42s var(--ease-in) forwards; animation-delay:calc(var(--r,0) * 24ms); pointer-events:none; }
+    #team-panel.is-closing .team-card .image-slot img, #team-panel.is-closing .team-card .image-slot::before { animation:none; }
+    .team-toggle { -webkit-tap-highlight-color:transparent; }
+    .team-toggle:active { transform:scale(.965); transition-duration:.12s; }
+    .team-toggle .chev { transition:transform .9s var(--spring), background-color .4s, color .4s; }
+    .team-toggle .stack img, .team-toggle .stack i { transition:margin .6s var(--spring); }
+    .team-toggle[aria-expanded="true"] .stack img, .team-toggle[aria-expanded="true"] .stack i { animation:team-pop .7s var(--spring) backwards; animation-delay:calc(var(--k,0) * 45ms); }
+    @keyframes team-pop { from { transform:scale(.4) translateY(8px); opacity:0; } to { transform:none; opacity:1; } }
+    .team-toggle .txt b.swap { animation:team-swap .55s var(--ease-out); }
+    @keyframes team-swap { from { opacity:0; transform:translateY(9px); filter:blur(5px); } to { opacity:1; transform:none; filter:blur(0); } }
+    /* Reduced-motion: keep a gentle, short version so show/hide stays visible */
+    @media (prefers-reduced-motion: reduce) {
+      .team-panel { transition-duration:.7s !important; }
+      .team-panel:not(.is-open) { transition-duration:.7s,0s !important; transition-delay:0s,.7s !important; }
+      #team-panel.is-open .team-card { animation:team-soft-in .6s ease-out backwards !important; animation-delay:calc(var(--i,0) * 35ms + 80ms) !important; }
+      #team-panel.is-open .team-card .image-slot img, #team-panel.is-open .team-card .image-slot::before { animation:none !important; }
+      #team-panel.is-closing .team-card { animation:team-soft-out .35s ease-in forwards !important; animation-delay:calc(var(--r,0) * 16ms) !important; }
+      .team-toggle .chev { transition-duration:.5s,.4s,.4s !important; }
+      .team-toggle .txt b.swap { animation-duration:.4s !important; }
+      .team-toggle[aria-expanded="true"] .stack img, .team-toggle[aria-expanded="true"] .stack i { animation-duration:.4s !important; }
+      .team-toggle, .team-toggle::after, .team-toggle .mark::before { animation:none !important; }
+    }
     .team-toggle-wrap { margin-top:2.75rem; display:flex; }
     @keyframes team-glow { 0%,100% { box-shadow:0 0 0 1px rgba(163,230,53,.25), 0 14px 44px -10px rgba(163,230,53,.5), inset 0 1px 0 rgba(255,255,255,.55); } 50% { box-shadow:0 0 0 6px rgba(163,230,53,.1), 0 18px 54px -8px rgba(163,230,53,.8), inset 0 1px 0 rgba(255,255,255,.55); } }
     @keyframes team-shine { 0%,55% { transform:translateX(-130%); } 100% { transform:translateX(130%); } }
@@ -710,11 +751,6 @@
     .team-toggle[aria-expanded="true"] .chev { background:rgba(163,230,53,.12); border-color:rgba(163,230,53,.4); }
     .team-toggle[aria-expanded="true"] .stack img, .team-toggle[aria-expanded="true"] .stack i { border-color:#0b1713; }
     @media (max-width:520px) { .team-toggle-wrap { display:block; } .team-toggle { width:100%; gap:.6rem; padding-inline:.5rem; } .team-toggle .txt { flex:1; } .team-toggle .txt b { font-size:.95rem; } .team-toggle .txt small { font-size:.54rem; letter-spacing:.1em; } .team-toggle .mark { height:40px; width:40px; } .team-toggle .stack img, .team-toggle .stack i { height:28px; width:28px; margin-inline-start:-9px; } .team-toggle .stack img:nth-of-type(n+5), .team-toggle .more-d { display:none !important; } .team-toggle .more-m { display:grid !important; } .team-toggle .chev { height:32px; width:32px; } }
-    @media (prefers-reduced-motion: reduce) { .team-toggle, .team-toggle::after, .team-toggle .mark::before { animation:none !important; } .team-panel, .team-toggle, .team-toggle .chev { transition:none !important; } }
-    .team-panel { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows 1s cubic-bezier(.16,1,.3,1), opacity .6s ease; }
-    .team-panel > div { min-height:0; overflow:hidden; }
-    .team-panel.is-open { grid-template-rows:1fr; opacity:1; }
-    .team-panel:not(.is-open) { visibility:hidden; transition:grid-template-rows 1s cubic-bezier(.16,1,.3,1), opacity .5s ease, visibility 0s 1s; }
     .hero-enter { animation: rise-in .9s cubic-bezier(.2,.7,.2,1) both; }
     .hero-enter-delay { animation: rise-in 1s .16s cubic-bezier(.2,.7,.2,1) both; }
     .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay:var(--reveal-delay, 0ms); }
@@ -1020,23 +1056,36 @@
         ar: { show: 'تعرّف على الفريق', hide: 'إخفاء الفريق', n: cards.length + ' عضوًا' }
       };
       const lang = () => document.documentElement.lang === 'ar' ? 'ar' : 'en';
-      let timer = 0;
-      function paint() {
-        const open = panel.classList.contains('is-open');
+      let t1 = 0, t2 = 0;
+      const n = cards.length;
+      cards.forEach((c, i) => { c.style.setProperty('--i', i); c.style.setProperty('--r', n - 1 - i); });
+      toggle.querySelectorAll('.stack img, .stack i').forEach((el, k) => el.style.setProperty('--k', k));
+      const isOpen = () => panel.classList.contains('is-open') && !panel.classList.contains('is-closing');
+      function paint(swap) {
+        const open = isOpen();
         label.textContent = TEXT[lang()][open ? 'hide' : 'show'];
         count.textContent = TEXT[lang()].n;
         toggle.setAttribute('aria-expanded', String(open));
+        if (swap === true) { label.classList.remove('swap'); void label.offsetWidth; label.classList.add('swap'); }
       }
-      toggle.addEventListener('click', () => {
-        clearTimeout(timer);
-        const open = panel.classList.toggle('is-open');
-        paint();
-        if (open) {
-          cards.forEach((c, i) => { c.style.setProperty('--reveal-delay', (160 + i * 60) + 'ms'); c.classList.add('is-visible'); });
-        } else {
-          timer = setTimeout(() => cards.forEach(c => c.classList.remove('is-visible')), 1000);
-        }
-      });
+      const reveal = () => {
+        clearTimeout(t1); clearTimeout(t2);
+        panel.classList.remove('is-closing');
+        panel.classList.add('is-open');
+        paint(true);
+        const r = toggle.getBoundingClientRect();
+        if (r.top > innerHeight * 0.55) window.scrollTo({ top: scrollY + r.top - 110, behavior: 'smooth' });
+      };
+      const hide = () => {
+        clearTimeout(t1); clearTimeout(t2);
+        panel.classList.add('is-closing');
+        paint(true);
+        const r = toggle.getBoundingClientRect();
+        if (r.top < 80) window.scrollTo({ top: scrollY + r.top - 120, behavior: 'smooth' });
+        t1 = setTimeout(() => panel.classList.remove('is-open'), 380);
+        t2 = setTimeout(() => { panel.classList.remove('is-closing'); cards.forEach(c => c.classList.remove('is-visible')); }, 1500);
+      };
+      toggle.addEventListener('click', () => { isOpen() ? hide() : reveal(); });
       window.addEventListener('er-lang-change', paint);
       paint();
     })();
