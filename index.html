@@ -307,6 +307,20 @@
     .foot-giant .ch:hover { color:#a3e635; -webkit-text-stroke-color:#a3e635; transition-delay:0s; transform:translateY(-8px); }
     @media (prefers-reduced-motion: reduce) { .hero-giant-track, .pl-glow, .pl-rays, .pl-glint, .pl-wind, .pl-dash, .pl-down, .pl-flow, .pl-fan, .pl-hub, .pl-bar, .pl-line, .pl-dot { animation:none!important; } .scrub .w { color:#f1f5f2; } .scrub em .w { color:#a3e635; } .lens { display:none; } .pillar { position:relative!important; top:auto!important; } }
   </style>
+    <style>
+      /* polish pack: scroll spy, pointer glow, press feedback */
+      .nav-link.is-current { color:#a3e635; }
+      @media (min-width:768px) { .nav-link.is-current::after { transform:scaleX(1); } }
+      [data-glow] { position:relative; }
+      [data-glow]::after { content:""; position:absolute; inset:0; border-radius:inherit; background:radial-gradient(230px circle at var(--mx,50%) var(--my,50%),rgba(163,230,53,.085),transparent 65%); opacity:0; transition:opacity .45s; pointer-events:none; }
+      [data-glow].is-glow::after { opacity:1; }
+      a[class*="bg-leaf"]:active, button[class*="bg-leaf"]:active, .bk-btn:active, .social-link:active { transform:scale(.96); }
+      .bk-ch h3 { transition:transform .35s cubic-bezier(.2,.7,.2,1); }
+      a.bk-ch:hover h3 { transform:translateX(4px); }
+      html[dir="rtl"] a.bk-ch:hover h3 { transform:translateX(-4px); }
+      ::selection { background:rgba(163,230,53,.28); color:#fff; }
+      @media (prefers-reduced-motion: reduce) { [data-glow]::after { display:none; } }
+    </style>
 </head>
 <body class="intro-locked font-sans text-white antialiased selection:bg-leaf selection:text-ink">
   <!-- Branded intro screen: visitors enter the site from here on every visit. -->
@@ -409,7 +423,7 @@
         <span class="leading-tight"><span class="block font-display text-sm font-semibold tracking-wide">ENCEMA REVOLUTION</span><span class="mt-1 block font-mono text-[9px] tracking-[.24em] text-muted">HYBRID ENERGY TEAM</span></span>
       </a>
       <div id="nav-menu" class="absolute left-0 right-0 top-[72px] hidden border-b border-white/10 bg-ink/95 px-5 py-5 backdrop-blur-xl md:static md:flex md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0">
-        <a class="nav-link" href="#about">Project</a><a class="nav-link" href="#roadmap">Roadmap</a><a class="nav-link" href="#booklet">Booklet</a><a class="nav-link" href="#dimensions">Dimensions</a><a class="nav-link" href="#team">Team</a><a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-link" href="#about">Project</a><a class="nav-link" href="#roadmap">Roadmap</a><a class="nav-link" href="#booklet">Booklet</a><a class="nav-link" href="#team">Team</a><a class="nav-link" href="#contact">Contact</a>
         <a href="#about" class="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-leaf px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-lime-300 md:mt-0">Explore project <span aria-hidden="true">↗</span></a>
       </div>
       <div class="flex items-center gap-3"><button type="button" class="lang-btn" data-lang-toggle aria-label="Switch language to Arabic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><span class="lang-label" lang="ar">العربية</span></button><button id="menu-toggle" class="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-white md:hidden" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-menu"><span class="text-xl leading-none">☰</span></button></div>
@@ -614,40 +628,36 @@
 
 
     <!-- Project booklet: chapters go live as they are finished and reviewed. -->
-    <section id="booklet" class="scroll-mt-24 border-y border-white/[.06] bg-[#0a1412] px-5 py-24 sm:px-8 sm:py-32">
+    <section id="booklet" class="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
       <style>
         .bk{max-width:80rem;margin:0 auto;position:relative;overflow:clip}
         .bk::before{content:"";position:absolute;inset:-7rem -5rem auto;height:28rem;background:radial-gradient(42rem 17rem at 28% 22%,rgba(163,230,53,.075),transparent 70%);pointer-events:none}
         .bk-head{display:grid;gap:1.25rem;position:relative}
+        .bk-head .section-title{padding-inline-start:.08em}
         @media(min-width:1024px){.bk-head{grid-template-columns:.8fr 1.2fr;gap:6rem;align-items:end}}
-        .bk-list{display:grid;gap:1.1rem;margin-top:3rem;grid-template-columns:1fr}
-        @media(min-width:640px){.bk-list{grid-template-columns:repeat(2,1fr)}}
-        @media(min-width:1024px){.bk-list{grid-template-columns:repeat(3,1fr)}}
-        .bk-ch{position:relative;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.08);border-radius:1.25rem;background:linear-gradient(155deg,rgba(255,255,255,.04),rgba(255,255,255,.008));padding:1.45rem 1.55rem 1.55rem;overflow:hidden;color:inherit;text-decoration:none;transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s}
-        .bk-ch::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#a3e635,rgba(163,230,53,.12))}
-        .bk-ch.is-soon{border-style:dashed;background:rgba(255,255,255,.012)}
-        .bk-ch.is-soon::before{background:rgba(255,255,255,.1)}
-        a.bk-ch:hover,a.bk-ch:focus-visible{transform:translateY(-5px);border-color:rgba(163,230,53,.4);box-shadow:0 20px 46px rgba(0,0,0,.38),0 0 0 1px rgba(163,230,53,.12)}
-        a.bk-ch:focus-visible{outline:2px solid #a3e635;outline-offset:3px}
-        .bk-ghost{position:absolute;inset-inline-end:.6rem;bottom:-1.3rem;font-family:"Space Grotesk",sans-serif;font-size:4.6rem;font-weight:700;line-height:1;color:rgba(255,255,255,.045);pointer-events:none;transition:color .45s,transform .45s cubic-bezier(.2,.7,.2,1)}
-        a.bk-ch:hover .bk-ghost{color:rgba(163,230,53,.1);transform:translateY(-.35rem)}
-        @media(min-width:1024px){.bk-ghost{font-size:7rem;bottom:-2.1rem}}
-        .bk-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
-        .bk-num{font-family:"DM Mono",monospace;font-size:.7rem;letter-spacing:.14em;color:rgba(255,255,255,.45)}
-        .bk-pill{font-family:"DM Mono",monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:.25rem .65rem;border:1px solid}
+        .bk-list{margin-top:2.75rem;position:relative;border:1px solid rgba(255,255,255,.09);border-radius:1.35rem;background:linear-gradient(170deg,rgba(255,255,255,.03),rgba(255,255,255,.005));overflow:hidden}
+        .bk-ch{position:relative;display:flex;align-items:center;gap:1rem;padding:1.05rem 1.3rem;color:inherit;text-decoration:none;border-top:1px solid rgba(255,255,255,.07);transition:background .35s}
+        .bk-ch:first-child{border-top:0}
+        .bk-ch::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#a3e635,rgba(163,230,53,.15));opacity:0;transition:opacity .35s}
+        a.bk-ch:hover,a.bk-ch:focus-visible{background:rgba(163,230,53,.055)}
+        a.bk-ch:hover::before,a.bk-ch:focus-visible::before{opacity:1}
+        a.bk-ch:focus-visible{outline:2px solid #a3e635;outline-offset:-2px}
+        .bk-num{flex:none;width:1.7rem;font-family:"DM Mono",monospace;font-size:.74rem;letter-spacing:.14em;color:#a3e635}
+        .bk-ch.is-soon .bk-num{color:rgba(255,255,255,.35)}
+        .bk-ch h3{flex:1;min-width:0;margin:0;font-family:"Space Grotesk",sans-serif;font-size:1.12rem;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .bk-ch.is-soon h3{color:rgba(255,255,255,.5)}
+        .bk-pill{flex:none;font-family:"DM Mono",monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:.22rem .6rem;border:1px solid}
         .bk-pill.is-pub{color:#a3e635;border-color:rgba(163,230,53,.4);background:rgba(163,230,53,.08);animation:bk-ping 2.6s ease-out infinite}
         @keyframes bk-ping{0%{box-shadow:0 0 0 0 rgba(163,230,53,.4)}70%,100%{box-shadow:0 0 0 9px rgba(163,230,53,0)}}
-        .bk-pill.is-later{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.12)}
-        .bk-ch h3{margin-top:.95rem;font-family:"Space Grotesk",sans-serif;font-size:1.4rem;font-weight:600;letter-spacing:-.01em}
-        .bk-ch.is-soon h3{color:rgba(255,255,255,.55)}
-        .bk-actions{margin-top:1.25rem;display:flex;gap:.6rem}
-        .bk-btn{display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;padding:.5rem 1.15rem;font-size:.85rem;font-weight:600;background:#a3e635;color:#0a1412;transition:background .3s,box-shadow .3s}
+        .bk-pill.is-later{color:rgba(255,255,255,.45);border-color:rgba(255,255,255,.12)}
+        .bk-btn{flex:none;display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.42rem 1rem;font-size:.82rem;font-weight:600;background:#a3e635;color:#0a1412;transition:background .3s,box-shadow .3s}
         a.bk-ch:hover .bk-btn{background:#bef264;box-shadow:0 6px 18px rgba(163,230,53,.22)}
         .bk-arr{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
         a.bk-ch:hover .bk-arr{transform:translateX(4px)}
         html[dir="rtl"] a.bk-ch:hover .bk-arr{transform:translateX(-4px)}
-        .bk-off{color:rgba(255,255,255,.35);font-size:.85rem;border:1px dashed rgba(255,255,255,.12);border-radius:999px;padding:.5rem 1.1rem}
-        .bk-note{margin-top:1.75rem;font-size:.75rem;line-height:1.5;color:rgba(255,255,255,.45)}
+        .bk-off{flex:none;color:rgba(255,255,255,.28);font-size:.82rem;font-weight:500}
+        @media(max-width:480px){.bk-ch{gap:.75rem;padding:.95rem 1rem}.bk-off{display:none}.bk-ch h3{font-size:1.02rem}}
+        .bk-note{margin-top:1.5rem;font-size:.75rem;line-height:1.5;color:rgba(255,255,255,.45)}
         .bk-toggle-wrap{margin-top:2.5rem;display:flex;position:relative}
         .bk-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows 1s var(--ease-out)}
         .bk-panel>div{min-height:0;overflow:hidden}
@@ -677,125 +687,18 @@
         <div id="bk-panel" class="bk-panel">
           <div>
         <div class="bk-list">
-          <a class="bk-ch" href="booklet/chapter-1.html"><span class="bk-ghost" aria-hidden="true">01</span><div class="bk-top"><span class="bk-num">01</span><span class="bk-pill is-pub">Published</span></div><h3>Chapter 1</h3><div class="bk-actions"><span class="bk-btn">Read <span class="bk-arr" aria-hidden="true">&rarr;</span></span></div></a>
-          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">02</span><div class="bk-top"><span class="bk-num">02</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 2</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
-          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">03</span><div class="bk-top"><span class="bk-num">03</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 3</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
-          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">04</span><div class="bk-top"><span class="bk-num">04</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 4</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
-          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">05</span><div class="bk-top"><span class="bk-num">05</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 5</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
-          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">06</span><div class="bk-top"><span class="bk-num">06</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 6</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
+          <a class="bk-ch" href="booklet/chapter-1.html"><span class="bk-num">01</span><h3>Chapter 1</h3><span class="bk-pill is-pub">Published</span><span class="bk-btn">Read <span class="bk-arr" aria-hidden="true">&rarr;</span></span></a>
+          <div class="bk-ch is-soon"><span class="bk-num">02</span><h3>Chapter 2</h3><span class="bk-pill is-later">Coming soon</span><span class="bk-off">Read</span></div>
+          <div class="bk-ch is-soon"><span class="bk-num">03</span><h3>Chapter 3</h3><span class="bk-pill is-later">Coming soon</span><span class="bk-off">Read</span></div>
+          <div class="bk-ch is-soon"><span class="bk-num">04</span><h3>Chapter 4</h3><span class="bk-pill is-later">Coming soon</span><span class="bk-off">Read</span></div>
+          <div class="bk-ch is-soon"><span class="bk-num">05</span><h3>Chapter 5</h3><span class="bk-pill is-later">Coming soon</span><span class="bk-off">Read</span></div>
+          <div class="bk-ch is-soon"><span class="bk-num">06</span><h3>Chapter 6</h3><span class="bk-pill is-later">Coming soon</span><span class="bk-off">Read</span></div>
+        </div>
         <p class="bk-note">Chapters are added as they are finished and reviewed by the team. Chapter titles are placeholders until each chapter is published.</p>
-          </div>
         </div>
       </div>
     </section>
 
-  <section id="dimensions" class="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
-      <style>
-        .sp{max-width:80rem;margin:0 auto}
-        .sp-head{display:grid;gap:1.25rem}
-        @media(min-width:1024px){.sp-head{grid-template-columns:.8fr 1.2fr;gap:6rem;align-items:end}}
-        .sp-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:3rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:1.25rem;overflow:hidden}
-        @media(min-width:900px){.sp-stats{grid-template-columns:repeat(3,1fr)}}
-        .sp-stat{background:#0a1412;padding:1.4rem 1.5rem}
-        .sp-stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:2rem;font-weight:600;color:#a3e635;line-height:1.1}
-        .sp-stat b small{font-size:.9rem;color:rgba(255,255,255,.6);font-weight:500;margin-left:.25rem}
-        .sp-stat > span{display:block;margin-top:.5rem;font-family:"DM Mono",monospace;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
-        .sp-main{display:grid;gap:1.5rem;margin-top:1.5rem}
-        @media(min-width:1024px){.sp-main{grid-template-columns:1fr 1fr}}
-        .sp-panel{border:1px solid rgba(255,255,255,.08);border-radius:1.25rem;background:rgba(255,255,255,.02);overflow:hidden}
-        .sp-panel-h{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 1.25rem;border-bottom:1px solid rgba(255,255,255,.08);font-family:"DM Mono",monospace;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-        .sp-render{background:linear-gradient(160deg,#fff,#dfe5ee)}
-        .sp-render img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain}
-        .sp-diagram{padding:1rem 1rem .5rem;background:#08110f}
-        .sp-diagram svg{display:block;width:100%;height:auto}
-        .sp-note{padding:.75rem 1.25rem 1rem;font-size:.75rem;line-height:1.5;color:rgba(255,255,255,.45)}
-        .sp-specs{display:grid;gap:1.5rem;margin-top:1.5rem}
-        @media(min-width:900px){.sp-specs{grid-template-columns:repeat(3,1fr)}}
-        .sp-t{width:100%;border-collapse:collapse;font-size:.875rem}
-        .sp-t th{text-align:left;font-weight:400;color:rgba(255,255,255,.6);padding:.7rem 1.25rem;border-bottom:1px solid rgba(255,255,255,.06)}
-        .sp-t td{text-align:right;font-family:"DM Mono",monospace;color:#fff;padding:.7rem 1.25rem;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
-        .sp-t tr:last-child th,.sp-t tr:last-child td{border-bottom:0}
-        .sp-t.blade th,.sp-t.blade td{padding:.6rem .75rem;font-size:.8rem;text-align:right}
-        .sp-t.blade th:first-child{text-align:left}
-        .sp-t.blade thead th{font-family:"DM Mono",monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)}
-        .sp-scroll{overflow-x:auto}
-        .sp-sub{padding:.9rem 1.25rem 0;font-size:.95rem;font-weight:600}
-        .sp-sub small{display:block;margin-top:.15rem;font-weight:400;font-size:.75rem;color:rgba(255,255,255,.5)}
-      </style>
-      <div class="sp">
-        <div class="sp-head">
-          <div><p class="section-kicker">Specifications</p><h2 class="section-title" data-i18n-html="dimensions">Project <span class="text-leaf">dimensions.</span></h2></div>
-          <p class="leading-7 text-muted">Fixed vertical airfoils guide the wind into a narrowing conical duct. A five-blade rotor at the throat drives the generator, and a tilted solar panel sits on the top plate. Duct and rotor values are the dimensions of the team's prototype.</p>
-        </div>
-
-        <div class="sp-stats">
-          <div class="sp-stat"><b><span dir="ltr">&asymp; 2.5</span><small>m</small></b><span>Overall length (approx.)</span></div>
-          <div class="sp-stat"><b><span dir="ltr">&asymp; 1.4</span><small>m</small></b><span>Overall width (approx.)</span></div>
-          <div class="sp-stat"><b><span dir="ltr">2382 &times; 1134</span><small>mm</small></b><span>Solar panel size</span></div>
-          <div class="sp-stat"><b>90 &rarr; 35<small>cm</small></b><span>Duct inlet to throat</span></div>
-          <div class="sp-stat"><b>34.5<small>cm</small></b><span>Rotor diameter</span></div>
-          <div class="sp-stat"><b>5<small>blades</small></b><span>NACA 4412 profile</span></div>
-        </div>
-
-        <div class="sp-main">
-          <div class="sp-panel"><div class="sp-panel-h"><span>3D model</span><span>SolidWorks</span></div>
-            <div class="sp-render"><img src="images/project-3d.webp" alt="3D model of the hybrid unit: base duct, three vertical airfoils and a tilted solar panel on top" loading="lazy" /></div></div>
-          <div class="sp-panel"><div class="sp-panel-h"><span>Duct and rotor, side section</span><span>Prototype</span></div>
-            <div class="sp-diagram">
-              <svg viewBox="0 0 520 330" role="img" aria-label="Side section of the conical duct: 90 cm inlet narrowing to 35 cm at the rotor over 80 cm length">
-                <defs><marker id="sa" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L7 4L1 7" fill="none" stroke="#a3e635" stroke-width="1.2"/></marker></defs>
-                <g stroke="rgba(255,255,255,.75)" stroke-width="2" fill="none" stroke-linejoin="round">
-                  <path d="M70 55 L360 125 L360 205 L70 275"/>
-                  <path d="M360 125 L430 125 M360 205 L430 205"/>
-                </g>
-                <path d="M70 55 L360 125 L360 205 L70 275 Z" fill="rgba(163,230,53,.07)"/>
-                <line x1="40" y1="165" x2="500" y2="165" stroke="rgba(255,255,255,.25)" stroke-dasharray="6 6"/>
-                <rect x="352" y="130" width="16" height="70" rx="3" fill="#a3e635" fill-opacity=".85"/>
-                <circle cx="360" cy="165" r="9" fill="#08110f" stroke="#a3e635" stroke-width="2"/>
-                <g stroke="#a3e635" stroke-width="1.2" fill="none" marker-start="url(#sa)" marker-end="url(#sa)">
-                  <line x1="38" y1="55" x2="38" y2="275"/>
-                  <line x1="70" y1="305" x2="360" y2="305"/>
-                  <line x1="468" y1="125" x2="468" y2="205"/>
-                </g>
-                <g stroke="rgba(163,230,53,.4)" stroke-width="1"><line x1="34" y1="55" x2="70" y2="55"/><line x1="34" y1="275" x2="70" y2="275"/><line x1="70" y1="275" x2="70" y2="312"/><line x1="360" y1="205" x2="360" y2="312"/><line x1="430" y1="125" x2="474" y2="125"/><line x1="430" y1="205" x2="474" y2="205"/></g>
-                <g font-family="DM Mono, monospace" font-size="13" fill="#fff">
-                  <text x="22" y="165" transform="rotate(-90 22 165)" text-anchor="middle">90 cm inlet</text>
-                  <text x="215" y="324" text-anchor="middle">80 cm length</text>
-                  <text x="476" y="170" font-size="12" text-anchor="start" fill="#fff">35 cm</text>
-                </g>
-                <g font-family="DM Mono, monospace" font-size="10.5" fill="rgba(255,255,255,.55)">
-                  <text x="360" y="232" text-anchor="middle">rotor 34.5 cm</text>
-                  <text x="360" y="246" text-anchor="middle">hub 7.5 cm</text>
-                  <text x="90" y="160" text-anchor="start">wind &rarr;</text>
-                </g>
-              </svg>
-            </div>
-            <p class="sp-note">Prototype values from the team's calculations. The drawing is schematic and not to scale.</p></div>
-        </div>
-
-        <div class="sp-specs">
-          <div class="sp-panel"><div class="sp-panel-h"><span>Solar panel</span><span>Dimensions</span></div>
-            <table class="sp-t"><tr><th>Length</th><td>2382 <span>mm</span></td></tr><tr><th>Width</th><td>1134 <span>mm</span></td></tr><tr><th>Thickness</th><td>30 <span>mm</span></td></tr></table></div>
-          <div class="sp-panel"><div class="sp-panel-h"><span>Venturi duct</span><span>Prototype</span></div>
-            <p class="sp-sub">Conical, narrowing<small>Accelerates the airflow toward the rotor</small></p>
-            <table class="sp-t"><tr><th>Inlet diameter</th><td>90 <span>cm</span></td></tr><tr><th>Diameter at the rotor</th><td>35 <span>cm</span></td></tr><tr><th>Length</th><td>80 <span>cm</span></td></tr></table></div>
-          <div class="sp-panel"><div class="sp-panel-h"><span>Rotor</span><span>Prototype</span></div>
-            <p class="sp-sub">Five-blade, NACA 4412<small>Fixed angle of attack</small></p>
-            <table class="sp-t"><tr><th>Diameter</th><td>34.5 <span>cm</span></td></tr><tr><th>Hub diameter</th><td>7.5 <span>cm</span></td></tr><tr><th>Blade length</th><td>13.5 <span>cm</span></td></tr><tr><th>Angle of attack</th><td>6.5&deg;</td></tr></table></div>
-        </div>
-
-        <div class="sp-panel" style="margin-top:1.5rem"><div class="sp-panel-h"><span>Blade geometry by station</span><span>Prototype</span></div>
-          <div class="sp-scroll"><table class="sp-t blade"><thead><tr><th>Station</th><th>Radius</th><th>Twist</th><th>Chord</th><th>Max thickness</th></tr></thead><tbody>
-            <tr><th>Root (22%)</th><td>3.75 <span>cm</span></td><td>37.8&deg;</td><td>4.67 <span>cm</span></td><td>5.6 <span>mm</span></td></tr>
-            <tr><th>40%</th><td>6.90 <span>cm</span></td><td>27.7&deg;</td><td>5.22 <span>cm</span></td><td>6.26 <span>mm</span></td></tr>
-            <tr><th>60%</th><td>10.35 <span>cm</span></td><td>20.0&deg;</td><td>4.77 <span>cm</span></td><td>5.72 <span>mm</span></td></tr>
-            <tr><th>80%</th><td>13.80 <span>cm</span></td><td>14.8&deg;</td><td>4.13 <span>cm</span></td><td>4.96 <span>mm</span></td></tr>
-            <tr><th>Tip (100%)</th><td>17.25 <span>cm</span></td><td>11.2&deg;</td><td>3.57 <span>cm</span></td><td>4.28 <span>mm</span></td></tr>
-          </tbody></table></div></div>
-      </div>
-    </section>
-
-    <!-- Team directory: duplicate an article to add a member; replace initials/photo URL. -->
     <section id="team" class="scroll-mt-24 border-y border-white/[.06] bg-[#0a1412] px-5 py-24 sm:px-8 sm:py-32">
       <div class="mx-auto max-w-7xl">
         <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end"><div><p class="section-kicker">04 / The people</p><h2 class="section-title max-w-2xl" data-i18n-html="team">Meet the minds behind <span class="text-leaf">the energy.</span></h2></div><p class="max-w-sm text-sm leading-6 text-muted">A team of curious engineers, building a shared vision one experiment at a time.</p></div>
@@ -1726,5 +1629,46 @@
   },{passive:true});
 })();
 </script>
+  <script>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav a.nav-link'));
+    var map = new Map();
+    links.forEach(function (a) {
+      var id = a.getAttribute('href');
+      if (id && id.charAt(0) === '#') { var el = document.querySelector(id); if (el) map.set(el, a); }
+    });
+    if ('IntersectionObserver' in window && map.size) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            links.forEach(function (a) { a.classList.remove('is-current'); });
+            var a = map.get(en.target); if (a) a.classList.add('is-current');
+          }
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      map.forEach(function (_, el) { spy.observe(el); });
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(pointer:fine)').matches) return;
+    var glowEls = Array.prototype.slice.call(document.querySelectorAll('.pillar-in, .roadmap-card, .bk-ch, .team-card'));
+    glowEls.forEach(function (el) { el.setAttribute('data-glow', ''); });
+    var raf = null, px = 0, py = 0, target = null;
+    function apply() {
+      raf = null;
+      glowEls.forEach(function (el) {
+        if (el === target) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', (px - r.left) + 'px');
+          el.style.setProperty('--my', (py - r.top) + 'px');
+          el.classList.add('is-glow');
+        } else el.classList.remove('is-glow');
+      });
+    }
+    document.addEventListener('pointermove', function (e) {
+      px = e.clientX; py = e.clientY;
+      target = e.target && e.target.closest ? e.target.closest('[data-glow]') : null;
+      if (!raf) raf = requestAnimationFrame(apply);
+    }, { passive: true });
+  })();
+  </script>
 </body>
 </html>
