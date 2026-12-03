@@ -761,43 +761,76 @@
     <!-- Project booklet: chapters go live as they are finished and reviewed. -->
     <section id="booklet" class="scroll-mt-24 border-y border-white/[.06] bg-[#0a1412] px-5 py-24 sm:px-8 sm:py-32">
       <style>
-        .bk{max-width:80rem;margin:0 auto}
-        .bk-head{display:grid;gap:1.25rem}
+        .bk{max-width:80rem;margin:0 auto;position:relative;overflow:clip}
+        .bk::before{content:"";position:absolute;inset:-7rem -5rem auto;height:28rem;background:radial-gradient(42rem 17rem at 28% 22%,rgba(163,230,53,.075),transparent 70%);pointer-events:none}
+        .bk-head{display:grid;gap:1.25rem;position:relative}
         @media(min-width:1024px){.bk-head{grid-template-columns:.8fr 1.2fr;gap:6rem;align-items:end}}
-        .bk-list{display:grid;gap:1rem;margin-top:3rem;grid-template-columns:1fr}
+        .bk-list{display:grid;gap:1.1rem;margin-top:3rem;grid-template-columns:1fr}
         @media(min-width:640px){.bk-list{grid-template-columns:repeat(2,1fr)}}
         @media(min-width:1024px){.bk-list{grid-template-columns:repeat(3,1fr)}}
-        .bk-ch{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.08);border-radius:1.25rem;background:rgba(255,255,255,.02);padding:1.4rem 1.5rem}
-        .bk-ch.is-soon{border-style:dashed}
+        .bk-ch{position:relative;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.08);border-radius:1.25rem;background:linear-gradient(155deg,rgba(255,255,255,.04),rgba(255,255,255,.008));padding:1.45rem 1.55rem 1.55rem;overflow:hidden;color:inherit;text-decoration:none;transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s}
+        .bk-ch::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#a3e635,rgba(163,230,53,.12))}
+        .bk-ch.is-soon{border-style:dashed;background:rgba(255,255,255,.012)}
+        .bk-ch.is-soon::before{background:rgba(255,255,255,.1)}
+        a.bk-ch:hover,a.bk-ch:focus-visible{transform:translateY(-5px);border-color:rgba(163,230,53,.4);box-shadow:0 20px 46px rgba(0,0,0,.38),0 0 0 1px rgba(163,230,53,.12)}
+        a.bk-ch:focus-visible{outline:2px solid #a3e635;outline-offset:3px}
+        .bk-ghost{position:absolute;inset-inline-end:.6rem;bottom:-1.3rem;font-family:"Space Grotesk",sans-serif;font-size:4.6rem;font-weight:700;line-height:1;color:rgba(255,255,255,.045);pointer-events:none;transition:color .45s,transform .45s cubic-bezier(.2,.7,.2,1)}
+        a.bk-ch:hover .bk-ghost{color:rgba(163,230,53,.1);transform:translateY(-.35rem)}
+        @media(min-width:1024px){.bk-ghost{font-size:7rem;bottom:-2.1rem}}
         .bk-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
         .bk-num{font-family:"DM Mono",monospace;font-size:.7rem;letter-spacing:.14em;color:rgba(255,255,255,.45)}
         .bk-pill{font-family:"DM Mono",monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:.25rem .65rem;border:1px solid}
-        .bk-pill.is-pub{color:#a3e635;border-color:rgba(163,230,53,.4);background:rgba(163,230,53,.08)}
+        .bk-pill.is-pub{color:#a3e635;border-color:rgba(163,230,53,.4);background:rgba(163,230,53,.08);animation:bk-ping 2.6s ease-out infinite}
+        @keyframes bk-ping{0%{box-shadow:0 0 0 0 rgba(163,230,53,.4)}70%,100%{box-shadow:0 0 0 9px rgba(163,230,53,0)}}
         .bk-pill.is-later{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.12)}
-        .bk-ch h3{margin-top:.9rem;font-family:"Space Grotesk",sans-serif;font-size:1.35rem;font-weight:600}
+        .bk-ch h3{margin-top:.95rem;font-family:"Space Grotesk",sans-serif;font-size:1.4rem;font-weight:600;letter-spacing:-.01em}
         .bk-ch.is-soon h3{color:rgba(255,255,255,.55)}
-        .bk-actions{margin-top:1.2rem;display:flex;gap:.6rem}
-        .bk-btn{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.5rem 1.1rem;font-size:.85rem;font-weight:600;background:#a3e635;color:#0a1412}
-        .bk-btn:hover{background:#bef264}
-        .bk-btn-ghost{background:none;color:#fff;border:1px solid rgba(255,255,255,.18);font-weight:500}
-        .bk-btn-ghost:hover{border-color:rgba(163,230,53,.5)}
+        .bk-actions{margin-top:1.25rem;display:flex;gap:.6rem}
+        .bk-btn{display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;padding:.5rem 1.15rem;font-size:.85rem;font-weight:600;background:#a3e635;color:#0a1412;transition:background .3s,box-shadow .3s}
+        a.bk-ch:hover .bk-btn{background:#bef264;box-shadow:0 6px 18px rgba(163,230,53,.22)}
+        .bk-arr{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+        a.bk-ch:hover .bk-arr{transform:translateX(4px)}
+        html[dir="rtl"] a.bk-ch:hover .bk-arr{transform:translateX(-4px)}
         .bk-off{color:rgba(255,255,255,.35);font-size:.85rem;border:1px dashed rgba(255,255,255,.12);border-radius:999px;padding:.5rem 1.1rem}
         .bk-note{margin-top:1.75rem;font-size:.75rem;line-height:1.5;color:rgba(255,255,255,.45)}
+        .bk-toggle-wrap{margin-top:2.5rem;display:flex;position:relative}
+        .bk-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows 1s var(--ease-out)}
+        .bk-panel>div{min-height:0;overflow:hidden}
+        .bk-panel.is-open{grid-template-rows:1fr}
+        .bk-panel:not(.is-open){visibility:hidden;transition:grid-template-rows .9s cubic-bezier(.65,0,.35,1),visibility 0s .9s}
+        #bk-panel.is-open .bk-ch{animation:team-in .9s var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 60ms + 160ms)}
+        #bk-panel.is-closing .bk-ch{animation:team-out .4s var(--ease-in) forwards;animation-delay:calc(var(--r,0) * 22ms);pointer-events:none}
+        @media (prefers-reduced-motion: reduce){
+          .bk-panel{transition-duration:.7s!important}
+          .bk-panel:not(.is-open){transition-duration:.7s,0s!important;transition-delay:0s,.7s!important}
+          #bk-panel.is-open .bk-ch{animation:team-soft-in .6s ease-out backwards!important;animation-delay:calc(var(--i,0) * 35ms + 80ms)!important}
+          #bk-panel.is-closing .bk-ch{animation:team-soft-out .35s ease-in forwards!important;animation-delay:calc(var(--r,0) * 16ms)!important}
+        }
       </style>
       <div class="bk">
         <div class="bk-head">
           <div><p class="section-kicker">04 / Project booklet</p><h2 class="section-title" data-i18n-html="booklet">The project <span class="text-leaf">booklet.</span></h2></div>
           <p class="leading-7 text-muted">We are writing the project booklet as the work moves forward. Each chapter appears here once the team finishes and reviews it, ready to read here on the site.</p>
         </div>
-        <div class="bk-list">
-          <div class="bk-ch"><div class="bk-top"><span class="bk-num">01</span><span class="bk-pill is-pub">Published</span></div><h3>Chapter 1</h3><div class="bk-actions"><a class="bk-btn" href="booklet/chapter-1.html">Read</a></div></div>
-          <div class="bk-ch is-soon"><div class="bk-top"><span class="bk-num">02</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 2</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
-          <div class="bk-ch is-soon"><div class="bk-top"><span class="bk-num">03</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 3</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
-          <div class="bk-ch is-soon"><div class="bk-top"><span class="bk-num">04</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 4</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
-          <div class="bk-ch is-soon"><div class="bk-top"><span class="bk-num">05</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 5</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
-          <div class="bk-ch is-soon"><div class="bk-top"><span class="bk-num">06</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 6</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
+        <div class="bk-toggle-wrap">
+          <button type="button" id="bk-toggle" class="team-toggle" aria-expanded="false" aria-controls="bk-panel">
+            <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v15H5.5A2.5 2.5 0 0 0 3 20.5z"/><path d="M3 20.5V5.5"/></svg></span>
+            <span class="txt"><b data-bk-label>Browse the chapters</b><small data-bk-count>6 chapters</small></span>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
         </div>
+        <div id="bk-panel" class="bk-panel">
+          <div>
+        <div class="bk-list">
+          <a class="bk-ch" href="booklet/chapter-1.html"><span class="bk-ghost" aria-hidden="true">01</span><div class="bk-top"><span class="bk-num">01</span><span class="bk-pill is-pub">Published</span></div><h3>Chapter 1</h3><div class="bk-actions"><span class="bk-btn">Read <span class="bk-arr" aria-hidden="true">&rarr;</span></span></div></a>
+          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">02</span><div class="bk-top"><span class="bk-num">02</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 2</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
+          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">03</span><div class="bk-top"><span class="bk-num">03</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 3</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
+          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">04</span><div class="bk-top"><span class="bk-num">04</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 4</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
+          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">05</span><div class="bk-top"><span class="bk-num">05</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 5</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
+          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">06</span><div class="bk-top"><span class="bk-num">06</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 6</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
         <p class="bk-note">Chapters are added as they are finished and reviewed by the team. Chapter titles are placeholders until each chapter is published.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1254,7 +1287,7 @@
     // Keep the copyright year current without editing the markup every January.
     document.getElementById('year').textContent = '2026–2027';
     // Reveal sections and cards as they enter the viewport; show everything if unsupported.
-    const revealTargets = document.querySelectorAll('#about .grid > div, .team-card, .roadmap-card, #roadmap > .mx-auto > div, main > section:last-child > div');
+    const revealTargets = document.querySelectorAll('#about .grid > div, .team-card, .roadmap-card, #roadmap > .mx-auto > div, main > section:last-child > div, #booklet .bk-head > div, #booklet .bk-head > p, #booklet .bk-toggle-wrap');
     const motionOff = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!motionOff && 'IntersectionObserver' in window) {
       revealTargets.forEach((item, index) => {
@@ -1344,6 +1377,52 @@
       paint();
     })();
 
+
+    // Booklet chapters: folded by default like the team panel, opened and closed with one button.
+    (function () {
+      const toggle = document.getElementById('bk-toggle');
+      const panel = document.getElementById('bk-panel');
+      if (!toggle || !panel) return;
+      const label = toggle.querySelector('[data-bk-label]');
+      const count = toggle.querySelector('[data-bk-count]');
+      const cards = [...panel.querySelectorAll('.bk-ch')];
+      const TEXT = {
+        en: { show: 'Browse the chapters', hide: 'Hide the chapters', n: cards.length + ' chapters' },
+        ar: { show: 'تصفّح الفصول', hide: 'إخفاء الفصول', n: cards.length + ' فصول' }
+      };
+      const lang = () => document.documentElement.lang === 'ar' ? 'ar' : 'en';
+      let t1 = 0, t2 = 0;
+      const n = cards.length;
+      cards.forEach((c, i) => { c.style.setProperty('--i', i); c.style.setProperty('--r', n - 1 - i); });
+      const isOpen = () => panel.classList.contains('is-open') && !panel.classList.contains('is-closing');
+      function paint(swap) {
+        const open = isOpen();
+        label.textContent = TEXT[lang()][open ? 'hide' : 'show'];
+        count.textContent = TEXT[lang()].n;
+        toggle.setAttribute('aria-expanded', String(open));
+        if (swap === true) { label.classList.remove('swap'); void label.offsetWidth; label.classList.add('swap'); }
+      }
+      const reveal = () => {
+        clearTimeout(t1); clearTimeout(t2);
+        panel.classList.remove('is-closing');
+        panel.classList.add('is-open');
+        paint(true);
+        const r = toggle.getBoundingClientRect();
+        if (r.top > innerHeight * 0.55) window.scrollTo({ top: scrollY + r.top - 110, behavior: 'smooth' });
+      };
+      const hide = () => {
+        clearTimeout(t1); clearTimeout(t2);
+        panel.classList.add('is-closing');
+        paint(true);
+        const r = toggle.getBoundingClientRect();
+        if (r.top < 80) window.scrollTo({ top: scrollY + r.top - 120, behavior: 'smooth' });
+        t1 = setTimeout(() => panel.classList.remove('is-open'), 380);
+        t2 = setTimeout(() => { panel.classList.remove('is-closing'); }, 1200);
+      };
+      toggle.addEventListener('click', () => { isOpen() ? hide() : reveal(); });
+      window.addEventListener('er-lang-change', paint);
+      paint();
+    })();
     // Scroll progress bar + count-up numbers.
     (function () {
       const bar = document.getElementById('scroll-progress');
