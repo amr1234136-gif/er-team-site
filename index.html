@@ -409,7 +409,7 @@
         <span class="leading-tight"><span class="block font-display text-sm font-semibold tracking-wide">ENCEMA REVOLUTION</span><span class="mt-1 block font-mono text-[9px] tracking-[.24em] text-muted">HYBRID ENERGY TEAM</span></span>
       </a>
       <div id="nav-menu" class="absolute left-0 right-0 top-[72px] hidden border-b border-white/10 bg-ink/95 px-5 py-5 backdrop-blur-xl md:static md:flex md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0">
-        <a class="nav-link" href="#about">Project</a><a class="nav-link" href="#dimensions">Dimensions</a><a class="nav-link" href="#team">Team</a><a class="nav-link" href="#roadmap">Roadmap</a><a class="nav-link" href="#booklet">Booklet</a><a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-link" href="#about">Project</a><a class="nav-link" href="#roadmap">Roadmap</a><a class="nav-link" href="#booklet">Booklet</a><a class="nav-link" href="#dimensions">Dimensions</a><a class="nav-link" href="#team">Team</a><a class="nav-link" href="#contact">Contact</a>
         <a href="#about" class="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-leaf px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-lime-300 md:mt-0">Explore project <span aria-hidden="true">↗</span></a>
       </div>
       <div class="flex items-center gap-3"><button type="button" class="lang-btn" data-lang-toggle aria-label="Switch language to Arabic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><span class="lang-label" lang="ar">العربية</span></button><button id="menu-toggle" class="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-white md:hidden" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-menu"><span class="text-xl leading-none">☰</span></button></div>
@@ -599,7 +599,97 @@
       </div>
     </section>
 
-    <section id="dimensions" class="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
+    <section id="roadmap" class="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
+      <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
+        <div><p class="section-kicker">02 / In the making</p><h2 class="section-title" data-i18n-html="roadmap">Progress, <span class="text-leaf">in motion.</span></h2><p class="mt-5 max-w-md leading-7 text-muted">A living log of our weekly progress, key decisions, and project milestones. Follow along as the idea becomes a working system.</p><a href="https://www.facebook.com/share/19cMop8kL2/" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-leaf hover:text-lime-300">Follow our journey <span aria-hidden="true">↗</span></a></div>
+        <div class="relative space-y-7 pl-8 before:absolute before:bottom-5 before:left-[7px] before:top-2 before:w-px before:bg-gradient-to-b before:from-leaf/70 before:via-leaf/25 before:to-transparent">
+          <!-- UPDATE TEMPLATE: copy an article, update date, status, heading, and summary. -->
+          <article class="roadmap-card"><span class="timeline-dot"></span><div class="mb-3 flex flex-wrap items-center gap-3"><time datetime="2026-11" class="font-mono text-[10px] uppercase tracking-[.15em] text-leaf">November 2026</time><span class="roadmap-tag">Milestone</span></div><h3 class="font-display text-xl font-semibold">Competition entry &amp; first media</h3><p class="mt-2 max-w-xl text-sm leading-6 text-muted">Applied to the ISF national graduation-projects competition, published our first Arabic motion-graphics explainer, and put this website online.</p></article>
+          <article class="roadmap-card"><span class="timeline-dot"></span><div class="mb-3 flex flex-wrap items-center gap-3"><time datetime="2026-10" class="font-mono text-[10px] uppercase tracking-[.15em] text-leaf">October 2026</time><span class="roadmap-tag">Current focus</span></div><h3 class="font-display text-xl font-semibold">System concept &amp; requirements</h3><p class="mt-2 max-w-xl text-sm leading-6 text-muted">Defining the project scope, researching hybrid generation, and mapping the core requirements that will shape our design.</p></article>
+          <article class="roadmap-card"><span class="timeline-dot"></span><div class="mb-3 flex flex-wrap items-center gap-3"><time datetime="2026-09" class="font-mono text-[10px] uppercase tracking-[.15em] text-muted">September 2026</time><span class="roadmap-tag">Milestone</span></div><h3 class="font-display text-xl font-semibold">Team kickoff</h3><p class="mt-2 max-w-xl text-sm leading-6 text-muted">Brought the team together around one question: how can we make renewable power work smarter by combining its strengths?</p></article>
+          <article class="roadmap-card border-dashed"><span class="timeline-dot opacity-40"></span><div class="mb-3 flex flex-wrap items-center gap-3"><span class="font-mono text-[10px] uppercase tracking-[.15em] text-muted">Next up</span><span class="roadmap-tag border-white/10 text-muted">Planned</span></div><h3 class="font-display text-xl font-semibold text-white/70">Prototype, test &amp; learn</h3><p class="mt-2 max-w-xl text-sm leading-6 text-muted">Integration and performance testing are on the horizon. We’ll share details as the plan develops.</p></article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Project booklet: chapters go live as they are finished and reviewed. -->
+    <section id="booklet" class="scroll-mt-24 border-y border-white/[.06] bg-[#0a1412] px-5 py-24 sm:px-8 sm:py-32">
+      <style>
+        .bk{max-width:80rem;margin:0 auto;position:relative;overflow:clip}
+        .bk::before{content:"";position:absolute;inset:-7rem -5rem auto;height:28rem;background:radial-gradient(42rem 17rem at 28% 22%,rgba(163,230,53,.075),transparent 70%);pointer-events:none}
+        .bk-head{display:grid;gap:1.25rem;position:relative}
+        @media(min-width:1024px){.bk-head{grid-template-columns:.8fr 1.2fr;gap:6rem;align-items:end}}
+        .bk-list{display:grid;gap:1.1rem;margin-top:3rem;grid-template-columns:1fr}
+        @media(min-width:640px){.bk-list{grid-template-columns:repeat(2,1fr)}}
+        @media(min-width:1024px){.bk-list{grid-template-columns:repeat(3,1fr)}}
+        .bk-ch{position:relative;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.08);border-radius:1.25rem;background:linear-gradient(155deg,rgba(255,255,255,.04),rgba(255,255,255,.008));padding:1.45rem 1.55rem 1.55rem;overflow:hidden;color:inherit;text-decoration:none;transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s}
+        .bk-ch::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#a3e635,rgba(163,230,53,.12))}
+        .bk-ch.is-soon{border-style:dashed;background:rgba(255,255,255,.012)}
+        .bk-ch.is-soon::before{background:rgba(255,255,255,.1)}
+        a.bk-ch:hover,a.bk-ch:focus-visible{transform:translateY(-5px);border-color:rgba(163,230,53,.4);box-shadow:0 20px 46px rgba(0,0,0,.38),0 0 0 1px rgba(163,230,53,.12)}
+        a.bk-ch:focus-visible{outline:2px solid #a3e635;outline-offset:3px}
+        .bk-ghost{position:absolute;inset-inline-end:.6rem;bottom:-1.3rem;font-family:"Space Grotesk",sans-serif;font-size:4.6rem;font-weight:700;line-height:1;color:rgba(255,255,255,.045);pointer-events:none;transition:color .45s,transform .45s cubic-bezier(.2,.7,.2,1)}
+        a.bk-ch:hover .bk-ghost{color:rgba(163,230,53,.1);transform:translateY(-.35rem)}
+        @media(min-width:1024px){.bk-ghost{font-size:7rem;bottom:-2.1rem}}
+        .bk-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+        .bk-num{font-family:"DM Mono",monospace;font-size:.7rem;letter-spacing:.14em;color:rgba(255,255,255,.45)}
+        .bk-pill{font-family:"DM Mono",monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:.25rem .65rem;border:1px solid}
+        .bk-pill.is-pub{color:#a3e635;border-color:rgba(163,230,53,.4);background:rgba(163,230,53,.08);animation:bk-ping 2.6s ease-out infinite}
+        @keyframes bk-ping{0%{box-shadow:0 0 0 0 rgba(163,230,53,.4)}70%,100%{box-shadow:0 0 0 9px rgba(163,230,53,0)}}
+        .bk-pill.is-later{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.12)}
+        .bk-ch h3{margin-top:.95rem;font-family:"Space Grotesk",sans-serif;font-size:1.4rem;font-weight:600;letter-spacing:-.01em}
+        .bk-ch.is-soon h3{color:rgba(255,255,255,.55)}
+        .bk-actions{margin-top:1.25rem;display:flex;gap:.6rem}
+        .bk-btn{display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;padding:.5rem 1.15rem;font-size:.85rem;font-weight:600;background:#a3e635;color:#0a1412;transition:background .3s,box-shadow .3s}
+        a.bk-ch:hover .bk-btn{background:#bef264;box-shadow:0 6px 18px rgba(163,230,53,.22)}
+        .bk-arr{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+        a.bk-ch:hover .bk-arr{transform:translateX(4px)}
+        html[dir="rtl"] a.bk-ch:hover .bk-arr{transform:translateX(-4px)}
+        .bk-off{color:rgba(255,255,255,.35);font-size:.85rem;border:1px dashed rgba(255,255,255,.12);border-radius:999px;padding:.5rem 1.1rem}
+        .bk-note{margin-top:1.75rem;font-size:.75rem;line-height:1.5;color:rgba(255,255,255,.45)}
+        .bk-toggle-wrap{margin-top:2.5rem;display:flex;position:relative}
+        .bk-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows 1s var(--ease-out)}
+        .bk-panel>div{min-height:0;overflow:hidden}
+        .bk-panel.is-open{grid-template-rows:1fr}
+        .bk-panel:not(.is-open){visibility:hidden;transition:grid-template-rows .9s cubic-bezier(.65,0,.35,1),visibility 0s .9s}
+        #bk-panel.is-open .bk-ch{animation:team-in .9s var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 60ms + 160ms)}
+        #bk-panel.is-closing .bk-ch{animation:team-out .4s var(--ease-in) forwards;animation-delay:calc(var(--r,0) * 22ms);pointer-events:none}
+        @media (prefers-reduced-motion: reduce){
+          .bk-panel{transition-duration:.7s!important}
+          .bk-panel:not(.is-open){transition-duration:.7s,0s!important;transition-delay:0s,.7s!important}
+          #bk-panel.is-open .bk-ch{animation:team-soft-in .6s ease-out backwards!important;animation-delay:calc(var(--i,0) * 35ms + 80ms)!important}
+          #bk-panel.is-closing .bk-ch{animation:team-soft-out .35s ease-in forwards!important;animation-delay:calc(var(--r,0) * 16ms)!important}
+        }
+      </style>
+      <div class="bk">
+        <div class="bk-head">
+          <div><p class="section-kicker">03 / Project booklet</p><h2 class="section-title" data-i18n-html="booklet">The project <span class="text-leaf">booklet.</span></h2></div>
+          <p class="leading-7 text-muted">We are writing the project booklet as the work moves forward. Each chapter appears here once the team finishes and reviews it, ready to read here on the site.</p>
+        </div>
+        <div class="bk-toggle-wrap">
+          <button type="button" id="bk-toggle" class="team-toggle" aria-expanded="false" aria-controls="bk-panel">
+            <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v15H5.5A2.5 2.5 0 0 0 3 20.5z"/><path d="M3 20.5V5.5"/></svg></span>
+            <span class="txt"><b data-bk-label>Browse the chapters</b><small data-bk-count>6 chapters</small></span>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+          </button>
+        </div>
+        <div id="bk-panel" class="bk-panel">
+          <div>
+        <div class="bk-list">
+          <a class="bk-ch" href="booklet/chapter-1.html"><span class="bk-ghost" aria-hidden="true">01</span><div class="bk-top"><span class="bk-num">01</span><span class="bk-pill is-pub">Published</span></div><h3>Chapter 1</h3><div class="bk-actions"><span class="bk-btn">Read <span class="bk-arr" aria-hidden="true">&rarr;</span></span></div></a>
+          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">02</span><div class="bk-top"><span class="bk-num">02</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 2</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
+          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">03</span><div class="bk-top"><span class="bk-num">03</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 3</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
+          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">04</span><div class="bk-top"><span class="bk-num">04</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 4</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
+          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">05</span><div class="bk-top"><span class="bk-num">05</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 5</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
+          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">06</span><div class="bk-top"><span class="bk-num">06</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 6</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
+        <p class="bk-note">Chapters are added as they are finished and reviewed by the team. Chapter titles are placeholders until each chapter is published.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <section id="dimensions" class="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
       <style>
         .sp{max-width:80rem;margin:0 auto}
         .sp-head{display:grid;gap:1.25rem}
@@ -708,7 +798,7 @@
     <!-- Team directory: duplicate an article to add a member; replace initials/photo URL. -->
     <section id="team" class="scroll-mt-24 border-y border-white/[.06] bg-[#0a1412] px-5 py-24 sm:px-8 sm:py-32">
       <div class="mx-auto max-w-7xl">
-        <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end"><div><p class="section-kicker">02 / The people</p><h2 class="section-title max-w-2xl" data-i18n-html="team">Meet the minds behind <span class="text-leaf">the energy.</span></h2></div><p class="max-w-sm text-sm leading-6 text-muted">A team of curious engineers, building a shared vision one experiment at a time.</p></div>
+        <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end"><div><p class="section-kicker">04 / The people</p><h2 class="section-title max-w-2xl" data-i18n-html="team">Meet the minds behind <span class="text-leaf">the energy.</span></h2></div><p class="max-w-sm text-sm leading-6 text-muted">A team of curious engineers, building a shared vision one experiment at a time.</p></div>
         <div class="team-toggle-wrap">
           <button type="button" id="team-toggle" class="team-toggle" aria-expanded="false" aria-controls="team-panel">
             <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M16.5 14.2c2.6.2 4.5 2.4 4.5 5.1"/></svg></span>
@@ -744,97 +834,7 @@
     </section>
 
     <!-- Roadmap/blog: newest first. Duplicate a timeline entry when posting an update. -->
-    <section id="roadmap" class="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
-      <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
-        <div><p class="section-kicker">03 / In the making</p><h2 class="section-title" data-i18n-html="roadmap">Progress, <span class="text-leaf">in motion.</span></h2><p class="mt-5 max-w-md leading-7 text-muted">A living log of our weekly progress, key decisions, and project milestones. Follow along as the idea becomes a working system.</p><a href="https://www.facebook.com/share/19cMop8kL2/" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-leaf hover:text-lime-300">Follow our journey <span aria-hidden="true">↗</span></a></div>
-        <div class="relative space-y-7 pl-8 before:absolute before:bottom-5 before:left-[7px] before:top-2 before:w-px before:bg-gradient-to-b before:from-leaf/70 before:via-leaf/25 before:to-transparent">
-          <!-- UPDATE TEMPLATE: copy an article, update date, status, heading, and summary. -->
-          <article class="roadmap-card"><span class="timeline-dot"></span><div class="mb-3 flex flex-wrap items-center gap-3"><time datetime="2026-11" class="font-mono text-[10px] uppercase tracking-[.15em] text-leaf">November 2026</time><span class="roadmap-tag">Milestone</span></div><h3 class="font-display text-xl font-semibold">Competition entry &amp; first media</h3><p class="mt-2 max-w-xl text-sm leading-6 text-muted">Applied to the ISF national graduation-projects competition, published our first Arabic motion-graphics explainer, and put this website online.</p></article>
-          <article class="roadmap-card"><span class="timeline-dot"></span><div class="mb-3 flex flex-wrap items-center gap-3"><time datetime="2026-10" class="font-mono text-[10px] uppercase tracking-[.15em] text-leaf">October 2026</time><span class="roadmap-tag">Current focus</span></div><h3 class="font-display text-xl font-semibold">System concept &amp; requirements</h3><p class="mt-2 max-w-xl text-sm leading-6 text-muted">Defining the project scope, researching hybrid generation, and mapping the core requirements that will shape our design.</p></article>
-          <article class="roadmap-card"><span class="timeline-dot"></span><div class="mb-3 flex flex-wrap items-center gap-3"><time datetime="2026-09" class="font-mono text-[10px] uppercase tracking-[.15em] text-muted">September 2026</time><span class="roadmap-tag">Milestone</span></div><h3 class="font-display text-xl font-semibold">Team kickoff</h3><p class="mt-2 max-w-xl text-sm leading-6 text-muted">Brought the team together around one question: how can we make renewable power work smarter by combining its strengths?</p></article>
-          <article class="roadmap-card border-dashed"><span class="timeline-dot opacity-40"></span><div class="mb-3 flex flex-wrap items-center gap-3"><span class="font-mono text-[10px] uppercase tracking-[.15em] text-muted">Next up</span><span class="roadmap-tag border-white/10 text-muted">Planned</span></div><h3 class="font-display text-xl font-semibold text-white/70">Prototype, test &amp; learn</h3><p class="mt-2 max-w-xl text-sm leading-6 text-muted">Integration and performance testing are on the horizon. We’ll share details as the plan develops.</p></article>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- Project booklet: chapters go live as they are finished and reviewed. -->
-    <section id="booklet" class="scroll-mt-24 border-y border-white/[.06] bg-[#0a1412] px-5 py-24 sm:px-8 sm:py-32">
-      <style>
-        .bk{max-width:80rem;margin:0 auto;position:relative;overflow:clip}
-        .bk::before{content:"";position:absolute;inset:-7rem -5rem auto;height:28rem;background:radial-gradient(42rem 17rem at 28% 22%,rgba(163,230,53,.075),transparent 70%);pointer-events:none}
-        .bk-head{display:grid;gap:1.25rem;position:relative}
-        @media(min-width:1024px){.bk-head{grid-template-columns:.8fr 1.2fr;gap:6rem;align-items:end}}
-        .bk-list{display:grid;gap:1.1rem;margin-top:3rem;grid-template-columns:1fr}
-        @media(min-width:640px){.bk-list{grid-template-columns:repeat(2,1fr)}}
-        @media(min-width:1024px){.bk-list{grid-template-columns:repeat(3,1fr)}}
-        .bk-ch{position:relative;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.08);border-radius:1.25rem;background:linear-gradient(155deg,rgba(255,255,255,.04),rgba(255,255,255,.008));padding:1.45rem 1.55rem 1.55rem;overflow:hidden;color:inherit;text-decoration:none;transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s}
-        .bk-ch::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#a3e635,rgba(163,230,53,.12))}
-        .bk-ch.is-soon{border-style:dashed;background:rgba(255,255,255,.012)}
-        .bk-ch.is-soon::before{background:rgba(255,255,255,.1)}
-        a.bk-ch:hover,a.bk-ch:focus-visible{transform:translateY(-5px);border-color:rgba(163,230,53,.4);box-shadow:0 20px 46px rgba(0,0,0,.38),0 0 0 1px rgba(163,230,53,.12)}
-        a.bk-ch:focus-visible{outline:2px solid #a3e635;outline-offset:3px}
-        .bk-ghost{position:absolute;inset-inline-end:.6rem;bottom:-1.3rem;font-family:"Space Grotesk",sans-serif;font-size:4.6rem;font-weight:700;line-height:1;color:rgba(255,255,255,.045);pointer-events:none;transition:color .45s,transform .45s cubic-bezier(.2,.7,.2,1)}
-        a.bk-ch:hover .bk-ghost{color:rgba(163,230,53,.1);transform:translateY(-.35rem)}
-        @media(min-width:1024px){.bk-ghost{font-size:7rem;bottom:-2.1rem}}
-        .bk-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
-        .bk-num{font-family:"DM Mono",monospace;font-size:.7rem;letter-spacing:.14em;color:rgba(255,255,255,.45)}
-        .bk-pill{font-family:"DM Mono",monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:.25rem .65rem;border:1px solid}
-        .bk-pill.is-pub{color:#a3e635;border-color:rgba(163,230,53,.4);background:rgba(163,230,53,.08);animation:bk-ping 2.6s ease-out infinite}
-        @keyframes bk-ping{0%{box-shadow:0 0 0 0 rgba(163,230,53,.4)}70%,100%{box-shadow:0 0 0 9px rgba(163,230,53,0)}}
-        .bk-pill.is-later{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.12)}
-        .bk-ch h3{margin-top:.95rem;font-family:"Space Grotesk",sans-serif;font-size:1.4rem;font-weight:600;letter-spacing:-.01em}
-        .bk-ch.is-soon h3{color:rgba(255,255,255,.55)}
-        .bk-actions{margin-top:1.25rem;display:flex;gap:.6rem}
-        .bk-btn{display:inline-flex;align-items:center;gap:.45rem;border-radius:999px;padding:.5rem 1.15rem;font-size:.85rem;font-weight:600;background:#a3e635;color:#0a1412;transition:background .3s,box-shadow .3s}
-        a.bk-ch:hover .bk-btn{background:#bef264;box-shadow:0 6px 18px rgba(163,230,53,.22)}
-        .bk-arr{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-        a.bk-ch:hover .bk-arr{transform:translateX(4px)}
-        html[dir="rtl"] a.bk-ch:hover .bk-arr{transform:translateX(-4px)}
-        .bk-off{color:rgba(255,255,255,.35);font-size:.85rem;border:1px dashed rgba(255,255,255,.12);border-radius:999px;padding:.5rem 1.1rem}
-        .bk-note{margin-top:1.75rem;font-size:.75rem;line-height:1.5;color:rgba(255,255,255,.45)}
-        .bk-toggle-wrap{margin-top:2.5rem;display:flex;position:relative}
-        .bk-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows 1s var(--ease-out)}
-        .bk-panel>div{min-height:0;overflow:hidden}
-        .bk-panel.is-open{grid-template-rows:1fr}
-        .bk-panel:not(.is-open){visibility:hidden;transition:grid-template-rows .9s cubic-bezier(.65,0,.35,1),visibility 0s .9s}
-        #bk-panel.is-open .bk-ch{animation:team-in .9s var(--ease-out) backwards;animation-delay:calc(var(--i,0) * 60ms + 160ms)}
-        #bk-panel.is-closing .bk-ch{animation:team-out .4s var(--ease-in) forwards;animation-delay:calc(var(--r,0) * 22ms);pointer-events:none}
-        @media (prefers-reduced-motion: reduce){
-          .bk-panel{transition-duration:.7s!important}
-          .bk-panel:not(.is-open){transition-duration:.7s,0s!important;transition-delay:0s,.7s!important}
-          #bk-panel.is-open .bk-ch{animation:team-soft-in .6s ease-out backwards!important;animation-delay:calc(var(--i,0) * 35ms + 80ms)!important}
-          #bk-panel.is-closing .bk-ch{animation:team-soft-out .35s ease-in forwards!important;animation-delay:calc(var(--r,0) * 16ms)!important}
-        }
-      </style>
-      <div class="bk">
-        <div class="bk-head">
-          <div><p class="section-kicker">04 / Project booklet</p><h2 class="section-title" data-i18n-html="booklet">The project <span class="text-leaf">booklet.</span></h2></div>
-          <p class="leading-7 text-muted">We are writing the project booklet as the work moves forward. Each chapter appears here once the team finishes and reviews it, ready to read here on the site.</p>
-        </div>
-        <div class="bk-toggle-wrap">
-          <button type="button" id="bk-toggle" class="team-toggle" aria-expanded="false" aria-controls="bk-panel">
-            <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v15H5.5A2.5 2.5 0 0 0 3 20.5z"/><path d="M3 20.5V5.5"/></svg></span>
-            <span class="txt"><b data-bk-label>Browse the chapters</b><small data-bk-count>6 chapters</small></span>
-            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-          </button>
-        </div>
-        <div id="bk-panel" class="bk-panel">
-          <div>
-        <div class="bk-list">
-          <a class="bk-ch" href="booklet/chapter-1.html"><span class="bk-ghost" aria-hidden="true">01</span><div class="bk-top"><span class="bk-num">01</span><span class="bk-pill is-pub">Published</span></div><h3>Chapter 1</h3><div class="bk-actions"><span class="bk-btn">Read <span class="bk-arr" aria-hidden="true">&rarr;</span></span></div></a>
-          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">02</span><div class="bk-top"><span class="bk-num">02</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 2</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
-          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">03</span><div class="bk-top"><span class="bk-num">03</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 3</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
-          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">04</span><div class="bk-top"><span class="bk-num">04</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 4</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
-          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">05</span><div class="bk-top"><span class="bk-num">05</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 5</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
-          <div class="bk-ch is-soon"><span class="bk-ghost" aria-hidden="true">06</span><div class="bk-top"><span class="bk-num">06</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 6</h3><div class="bk-actions"><span class="bk-off">Read</span></div></div>
-        <p class="bk-note">Chapters are added as they are finished and reviewed by the team. Chapter titles are placeholders until each chapter is published.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact callout -->
+      <!-- Contact callout -->
     <section class="px-5 pb-24 sm:px-8 sm:pb-32"><div class="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-leaf/20 bg-gradient-to-br from-[#14271e] via-[#10201b] to-[#0a1512] px-6 py-12 sm:px-12 sm:py-16"><div class="pulse-ring absolute -right-20 -top-32 h-80 w-80 rounded-full border border-leaf/10"></div><div class="pulse-ring pulse-ring2 absolute -right-10 -top-20 h-60 w-60 rounded-full border border-leaf/10"></div><div class="relative max-w-2xl"><p class="section-kicker">Let’s build what’s next</p><h2 class="font-display text-3xl font-semibold tracking-tight sm:text-5xl" data-i18n-html="contact">Have a bright idea? <span class="text-leaf">Let’s talk.</span></h2><p class="mt-4 max-w-lg leading-7 text-muted">We’d love to connect with fellow innovators, mentors, and anyone curious about a cleaner energy future.</p><a href="https://www.facebook.com/share/19cMop8kL2/" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex items-center gap-3 rounded-full bg-leaf px-6 py-3 font-semibold text-ink transition hover:bg-lime-300">Find us on Facebook <span aria-hidden="true">↗</span></a></div></div></section>
   </main>
 
@@ -1088,7 +1088,7 @@
         'Designed to evolve': 'مصمَّم ليتطوّر',
         'Build a foundation for future tests and improvements.': 'بناء أساس للاختبارات والتحسينات المستقبلية.',
         // Team
-        '02 / The people': '02 / الفريق',
+        '04 / The people': '04 / الفريق',
         'A team of curious engineers, building a shared vision one experiment at a time.': 'فريق من المهندسين الفضوليين، يبنون رؤية مشتركة تجربة بعد تجربة.',
         'Team leader · Systems Integration Engineer': 'قائد الفريق · مهندس تكامل النظم',
         'Leading the team and integrating the project system.': 'يقود الفريق ويدمج منظومة المشروع.',
@@ -1118,7 +1118,7 @@
         'Researching and developing ideas that advance the hybrid renewable energy project.': 'يبحث ويطوّر أفكارًا تدفع مشروع الطاقة المتجددة الهجين للأمام.',
         'Building models and simulations to evaluate and improve the hybrid energy system.': 'يبني نماذج ومحاكاة لتقييم نظام الطاقة الهجين وتحسينه.',
         // Roadmap
-        '03 / In the making': '03 / قيد الإنجاز',
+        '02 / In the making': '02 / قيد الإنجاز',
         'A living log of our weekly progress, key decisions, and project milestones. Follow along as the idea becomes a working system.': 'سجلّ حيّ لتقدّمنا الأسبوعي وقراراتنا الرئيسية ومحطات المشروع. تابعنا بينما تتحول الفكرة إلى نظام يعمل.',
         'Follow our journey': 'تابع رحلتنا',
         'October 2026': 'أكتوبر 2026', 'September 2026': 'سبتمبر 2026',
@@ -1134,7 +1134,7 @@
         'Integration and performance testing are on the horizon. We’ll share details as the plan develops.': 'اختبارات التكامل والأداء في الأفق. سنشارك التفاصيل مع تطوّر الخطة.',
         // Booklet
         'Booklet': 'الكتيب',
-        '04 / Project booklet': '04 / كتيب المشروع',
+        '03 / Project booklet': '03 / كتيب المشروع',
         'We are writing the project booklet as the work moves forward. Each chapter appears here once the team finishes and reviews it, ready to read here on the site.': 'نكتب كتيب المشروع مع تقدّم العمل، ويظهر كل فصل هنا بعد أن ينتهي الفريق منه ويراجعه، جاهزًا للقراءة هنا على الموقع.',
         'Published': 'منشور',
         'Coming soon': 'قريبًا',
