@@ -409,7 +409,7 @@
         <span class="leading-tight"><span class="block font-display text-sm font-semibold tracking-wide">ENCEMA REVOLUTION</span><span class="mt-1 block font-mono text-[9px] tracking-[.24em] text-muted">HYBRID ENERGY TEAM</span></span>
       </a>
       <div id="nav-menu" class="absolute left-0 right-0 top-[72px] hidden border-b border-white/10 bg-ink/95 px-5 py-5 backdrop-blur-xl md:static md:flex md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0">
-        <a class="nav-link" href="#about">Project</a><a class="nav-link" href="#dimensions">Dimensions</a><a class="nav-link" href="#team">Team</a><a class="nav-link" href="#roadmap">Roadmap</a><a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-link" href="#about">Project</a><a class="nav-link" href="#dimensions">Dimensions</a><a class="nav-link" href="#team">Team</a><a class="nav-link" href="#roadmap">Roadmap</a><a class="nav-link" href="#booklet">Booklet</a><a class="nav-link" href="#contact">Contact</a>
         <a href="#about" class="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-leaf px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-lime-300 md:mt-0">Explore project <span aria-hidden="true">↗</span></a>
       </div>
       <div class="flex items-center gap-3"><button type="button" class="lang-btn" data-lang-toggle aria-label="Switch language to Arabic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><span class="lang-label" lang="ar">العربية</span></button><button id="menu-toggle" class="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-white md:hidden" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-menu"><span class="text-xl leading-none">☰</span></button></div>
@@ -779,6 +779,50 @@
       </div>
     </section>
 
+
+    <!-- Project booklet: chapters go live as they are finished and reviewed. -->
+    <section id="booklet" class="scroll-mt-24 border-y border-white/[.06] bg-[#0a1412] px-5 py-24 sm:px-8 sm:py-32">
+      <style>
+        .bk{max-width:80rem;margin:0 auto}
+        .bk-head{display:grid;gap:1.25rem}
+        @media(min-width:1024px){.bk-head{grid-template-columns:.8fr 1.2fr;gap:6rem;align-items:end}}
+        .bk-list{display:grid;gap:1rem;margin-top:3rem;grid-template-columns:1fr}
+        @media(min-width:640px){.bk-list{grid-template-columns:repeat(2,1fr)}}
+        @media(min-width:1024px){.bk-list{grid-template-columns:repeat(3,1fr)}}
+        .bk-ch{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.08);border-radius:1.25rem;background:rgba(255,255,255,.02);padding:1.4rem 1.5rem}
+        .bk-ch.is-soon{border-style:dashed}
+        .bk-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+        .bk-num{font-family:"DM Mono",monospace;font-size:.7rem;letter-spacing:.14em;color:rgba(255,255,255,.45)}
+        .bk-pill{font-family:"DM Mono",monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:.25rem .65rem;border:1px solid}
+        .bk-pill.is-pub{color:#a3e635;border-color:rgba(163,230,53,.4);background:rgba(163,230,53,.08)}
+        .bk-pill.is-later{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.12)}
+        .bk-ch h3{margin-top:.9rem;font-family:"Space Grotesk",sans-serif;font-size:1.35rem;font-weight:600}
+        .bk-ch.is-soon h3{color:rgba(255,255,255,.55)}
+        .bk-actions{margin-top:1.2rem;display:flex;gap:.6rem}
+        .bk-btn{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.5rem 1.1rem;font-size:.85rem;font-weight:600;background:#a3e635;color:#0a1412}
+        .bk-btn:hover{background:#bef264}
+        .bk-btn-ghost{background:none;color:#fff;border:1px solid rgba(255,255,255,.18);font-weight:500}
+        .bk-btn-ghost:hover{border-color:rgba(163,230,53,.5)}
+        .bk-off{color:rgba(255,255,255,.35);font-size:.85rem;border:1px dashed rgba(255,255,255,.12);border-radius:999px;padding:.5rem 1.1rem}
+        .bk-note{margin-top:1.75rem;font-size:.75rem;line-height:1.5;color:rgba(255,255,255,.45)}
+      </style>
+      <div class="bk">
+        <div class="bk-head">
+          <div><p class="section-kicker">04 / Project booklet</p><h2 class="section-title" data-i18n-html="booklet">The project <span class="text-leaf">booklet.</span></h2></div>
+          <p class="leading-7 text-muted">We are writing the project booklet as the work moves forward. Each chapter appears here once the team finishes and reviews it, ready to read online or download as a PDF.</p>
+        </div>
+        <div class="bk-list">
+          <div class="bk-ch"><div class="bk-top"><span class="bk-num">01</span><span class="bk-pill is-pub">Published</span></div><h3>Chapter 1</h3><div class="bk-actions"><a class="bk-btn" href="booklet/chapter-1.html">Read</a><a class="bk-btn bk-btn-ghost" href="booklet/chapter-1.pdf" download>PDF &darr;</a></div></div>
+          <div class="bk-ch is-soon"><div class="bk-top"><span class="bk-num">02</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 2</h3><div class="bk-actions"><span class="bk-off">Read</span><span class="bk-off">PDF &darr;</span></div></div>
+          <div class="bk-ch is-soon"><div class="bk-top"><span class="bk-num">03</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 3</h3><div class="bk-actions"><span class="bk-off">Read</span><span class="bk-off">PDF &darr;</span></div></div>
+          <div class="bk-ch is-soon"><div class="bk-top"><span class="bk-num">04</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 4</h3><div class="bk-actions"><span class="bk-off">Read</span><span class="bk-off">PDF &darr;</span></div></div>
+          <div class="bk-ch is-soon"><div class="bk-top"><span class="bk-num">05</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 5</h3><div class="bk-actions"><span class="bk-off">Read</span><span class="bk-off">PDF &darr;</span></div></div>
+          <div class="bk-ch is-soon"><div class="bk-top"><span class="bk-num">06</span><span class="bk-pill is-later">Coming soon</span></div><h3>Chapter 6</h3><div class="bk-actions"><span class="bk-off">Read</span><span class="bk-off">PDF &darr;</span></div></div>
+        </div>
+        <p class="bk-note">Chapters are added as they are finished and reviewed by the team. Chapter titles are placeholders until each chapter is published.</p>
+      </div>
+    </section>
+
     <!-- Contact callout -->
     <section class="px-5 pb-24 sm:px-8 sm:pb-32"><div class="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-leaf/20 bg-gradient-to-br from-[#14271e] via-[#10201b] to-[#0a1512] px-6 py-12 sm:px-12 sm:py-16"><div class="pulse-ring absolute -right-20 -top-32 h-80 w-80 rounded-full border border-leaf/10"></div><div class="pulse-ring pulse-ring2 absolute -right-10 -top-20 h-60 w-60 rounded-full border border-leaf/10"></div><div class="relative max-w-2xl"><p class="section-kicker">Let’s build what’s next</p><h2 class="font-display text-3xl font-semibold tracking-tight sm:text-5xl" data-i18n-html="contact">Have a bright idea? <span class="text-leaf">Let’s talk.</span></h2><p class="mt-4 max-w-lg leading-7 text-muted">We’d love to connect with fellow innovators, mentors, and anyone curious about a cleaner energy future.</p><a href="https://www.facebook.com/share/19cMop8kL2/" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex items-center gap-3 rounded-full bg-leaf px-6 py-3 font-semibold text-ink transition hover:bg-lime-300">Find us on Facebook <span aria-hidden="true">↗</span></a></div></div></section>
   </main>
@@ -1080,6 +1124,17 @@
         'Brought the team together around one question: how can we make renewable power work smarter by combining its strengths?': 'جمعنا الفريق حول سؤال واحد: كيف نجعل الطاقة المتجددة تعمل بذكاء أكبر عبر الجمع بين نقاط قوتها؟',
         'Prototype, test & learn': 'نموذج أولي واختبار وتعلّم',
         'Integration and performance testing are on the horizon. We’ll share details as the plan develops.': 'اختبارات التكامل والأداء في الأفق. سنشارك التفاصيل مع تطوّر الخطة.',
+        // Booklet
+        'Booklet': 'الكتيب',
+        '04 / Project booklet': '04 / كتيب المشروع',
+        'We are writing the project booklet as the work moves forward. Each chapter appears here once the team finishes and reviews it, ready to read online or download as a PDF.': 'نكتب كتيب المشروع مع تقدّم العمل، ويظهر كل فصل هنا بعد أن ينتهي الفريق منه ويراجعه، جاهزًا للقراءة على الموقع أو التحميل كملف PDF.',
+        'Published': 'منشور',
+        'Coming soon': 'قريبًا',
+        'Chapter 1': 'الفصل 1', 'Chapter 2': 'الفصل 2', 'Chapter 3': 'الفصل 3',
+        'Chapter 4': 'الفصل 4', 'Chapter 5': 'الفصل 5', 'Chapter 6': 'الفصل 6',
+        'Read': 'اقرأ',
+        'PDF ↓': 'PDF ↓',
+        'Chapters are added as they are finished and reviewed by the team. Chapter titles are placeholders until each chapter is published.': 'تُضاف الفصول عند الانتهاء منها ومراجعتها من الفريق. أسماء الفصول الحالية مؤقتة لحين نشر كل فصل.',
         // Contact + footer
         'Let’s build what’s next': 'لنبنِ ما هو قادم',
         'We’d love to connect with fellow innovators, mentors, and anyone curious about a cleaner energy future.': 'يسعدنا التواصل مع المبتكرين والمرشدين وكل من يتطلع إلى مستقبل طاقة أنظف.',
@@ -1100,6 +1155,7 @@
         contact: 'عندك فكرة لامعة؟ <span class="text-leaf">لنتحدث.</span>',
         manifesto: 'قوّتان — <em>الشمس</em> و<em>الرياح</em> — تعملان كنظام هجين واحد، لتصبح الطاقة النظيفة أكثر <em>اعتمادية</em> وأكثر <em>كفاءة</em> وأكثر <em>إتاحة</em>.',
         dimensions: 'أبعاد <span class="text-leaf">المشروع.</span>',
+        booklet: 'كتيب <span class="text-leaf">المشروع.</span>',
         pillars: 'أربعة محاور، <span class="text-leaf">نظام واحد.</span>'
       };
       const ATTR = {
