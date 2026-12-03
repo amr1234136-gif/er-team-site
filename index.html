@@ -601,34 +601,108 @@
 
     <section id="dimensions" class="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
       <style>
-        .dim-wrap{max-width:80rem;margin:0 auto}
-        .dim-grid{display:grid;gap:2.5rem;margin-top:2.5rem}
-        @media(min-width:1024px){.dim-grid{grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:start}}
-        .dim-fig{border:1px solid rgba(255,255,255,.08);border-radius:1.25rem;overflow:hidden;background:#fff}
-        .dim-fig img{display:block;width:100%;height:auto}
-        .dim-cap{margin-top:.75rem;font-size:.75rem;color:rgba(255,255,255,.5);line-height:1.5}
-        .dim-card{border:1px solid rgba(255,255,255,.08);border-radius:1rem;padding:1.25rem;margin-bottom:1rem;background:rgba(255,255,255,.02)}
-        .dim-card h3{font-weight:600;margin-bottom:.6rem}
-        .dim-table{width:100%;border-collapse:collapse;font-size:.875rem}
-        .dim-table th{text-align:left;font-weight:500;color:rgba(255,255,255,.55);padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.06)}
-        .dim-table td{text-align:right;font-family:"DM Mono",monospace;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.06)}
-        [dir=rtl] .dim-table th{text-align:right}[dir=rtl] .dim-table td{text-align:left}
+        .sp{max-width:80rem;margin:0 auto}
+        .sp-head{display:grid;gap:1.25rem}
+        @media(min-width:1024px){.sp-head{grid-template-columns:.8fr 1.2fr;gap:6rem;align-items:end}}
+        .sp-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:3rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:1.25rem;overflow:hidden}
+        @media(min-width:900px){.sp-stats{grid-template-columns:repeat(3,1fr)}}
+        .sp-stat{background:#0a1412;padding:1.4rem 1.5rem}
+        .sp-stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:2rem;font-weight:600;color:#a3e635;line-height:1.1}
+        .sp-stat b small{font-size:.9rem;color:rgba(255,255,255,.6);font-weight:500;margin-left:.25rem}
+        .sp-stat span{display:block;margin-top:.5rem;font-family:"DM Mono",monospace;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+        .sp-main{display:grid;gap:1.5rem;margin-top:1.5rem}
+        @media(min-width:1024px){.sp-main{grid-template-columns:1fr 1fr}}
+        .sp-panel{border:1px solid rgba(255,255,255,.08);border-radius:1.25rem;background:rgba(255,255,255,.02);overflow:hidden}
+        .sp-panel-h{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 1.25rem;border-bottom:1px solid rgba(255,255,255,.08);font-family:"DM Mono",monospace;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+        .sp-render{background:linear-gradient(160deg,#fff,#dfe5ee)}
+        .sp-render img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain}
+        .sp-diagram{padding:1rem 1rem .5rem;background:#08110f}
+        .sp-diagram svg{display:block;width:100%;height:auto}
+        .sp-note{padding:.75rem 1.25rem 1rem;font-size:.75rem;line-height:1.5;color:rgba(255,255,255,.45)}
+        .sp-specs{display:grid;gap:1.5rem;margin-top:1.5rem}
+        @media(min-width:900px){.sp-specs{grid-template-columns:repeat(3,1fr)}}
+        .sp-t{width:100%;border-collapse:collapse;font-size:.875rem}
+        .sp-t th{text-align:left;font-weight:400;color:rgba(255,255,255,.6);padding:.7rem 1.25rem;border-bottom:1px solid rgba(255,255,255,.06)}
+        .sp-t td{text-align:right;font-family:"DM Mono",monospace;color:#fff;padding:.7rem 1.25rem;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
+        .sp-t tr:last-child th,.sp-t tr:last-child td{border-bottom:0}
+        .sp-t.blade th,.sp-t.blade td{padding:.6rem .75rem;font-size:.8rem;text-align:right}
+        .sp-t.blade th:first-child{text-align:left}
+        .sp-t.blade thead th{font-family:"DM Mono",monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+        .sp-scroll{overflow-x:auto}
+        .sp-sub{padding:.9rem 1.25rem 0;font-size:.95rem;font-weight:600}
+        .sp-sub small{display:block;margin-top:.15rem;font-weight:400;font-size:.75rem;color:rgba(255,255,255,.5)}
       </style>
-      <div class="dim-wrap">
-        <p class="section-kicker">02b / Dimensions</p>
-        <h2 class="section-title">Project <span class="text-leaf">dimensions.</span></h2>
-        <p class="mt-5 max-w-2xl leading-7 text-muted">A rooftop unit that guides wind through three fixed vertical airfoils into a conical duct, where a five-blade rotor drives the generator. A tilted solar panel sits on the top plate. All values below come from the team's design calculations and the panel datasheet.</p>
-        <div class="dim-grid">
-          <div><div class="dim-fig"><img src="images/project-3d.webp" alt="3D model of the hybrid unit: base duct, three vertical airfoils and a tilted solar panel on top" loading="lazy" /></div><p class="dim-cap">3D model of the hybrid unit (SolidWorks).</p></div>
-          <div>
-            <div class="dim-card"><h3>Solar panel <span class="text-muted" style="font-weight:400">Jinko Tiger Neo 66HL4M-BDV, 600-625 W</span></h3>
-              <table class="dim-table"><tr><th>Length</th><td>2382 mm</td></tr><tr><th>Width</th><td>1134 mm</td></tr><tr><th>Thickness</th><td>30 mm</td></tr><tr><th>Weight</th><td>32.4 kg</td></tr><tr><th>Cells</th><td>132</td></tr></table></div>
-            <div class="dim-card"><h3>Venturi duct</h3>
-              <table class="dim-table"><tr><th>Shape</th><td>Conical, narrowing</td></tr><tr><th>Inlet diameter</th><td>90 cm</td></tr><tr><th>Diameter at the rotor</th><td>35 cm</td></tr><tr><th>Duct length</th><td>80 cm</td></tr></table></div>
-            <div class="dim-card"><h3>Rotor</h3>
-              <table class="dim-table"><tr><th>Diameter</th><td>34.5 cm</td></tr><tr><th>Hub diameter</th><td>7.5 cm</td></tr><tr><th>Blade length</th><td>13.5 cm</td></tr><tr><th>Blades</th><td>5</td></tr><tr><th>Blade profile</th><td>NACA 4412</td></tr><tr><th>Angle of attack</th><td>6.5&deg;</td></tr></table></div>
-          </div>
+      <div class="sp">
+        <div class="sp-head">
+          <div><p class="section-kicker">Specifications</p><h2 class="section-title" data-i18n-html="dimensions">Project <span class="text-leaf">dimensions.</span></h2></div>
+          <p class="leading-7 text-muted">Fixed vertical airfoils guide the wind into a narrowing conical duct. A five-blade rotor at the throat drives the generator, and a tilted solar panel sits on the top plate. Duct and rotor values are the dimensions of the team's prototype. Panel values come from the manufacturer datasheet.</p>
         </div>
+
+        <div class="sp-stats">
+          <div class="sp-stat"><b>&asymp; 2.5<small>m</small></b><span>Overall length (approx.)</span></div>
+          <div class="sp-stat"><b>&asymp; 1.4<small>m</small></b><span>Overall width (approx.)</span></div>
+          <div class="sp-stat"><b>600-625<small>W</small></b><span>Solar panel</span></div>
+          <div class="sp-stat"><b>90 &rarr; 35<small>cm</small></b><span>Duct inlet to throat</span></div>
+          <div class="sp-stat"><b>34.5<small>cm</small></b><span>Rotor diameter</span></div>
+          <div class="sp-stat"><b>5<small>blades</small></b><span>NACA 4412 profile</span></div>
+        </div>
+
+        <div class="sp-main">
+          <div class="sp-panel"><div class="sp-panel-h"><span>3D model</span><span>SolidWorks</span></div>
+            <div class="sp-render"><img src="images/project-3d.webp" alt="3D model of the hybrid unit: base duct, three vertical airfoils and a tilted solar panel on top" loading="lazy" /></div></div>
+          <div class="sp-panel"><div class="sp-panel-h"><span>Duct and rotor, side section</span><span>Prototype</span></div>
+            <div class="sp-diagram">
+              <svg viewBox="0 0 520 330" role="img" aria-label="Side section of the conical duct: 90 cm inlet narrowing to 35 cm at the rotor over 80 cm length">
+                <defs><marker id="sa" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L7 4L1 7" fill="none" stroke="#a3e635" stroke-width="1.2"/></marker></defs>
+                <g stroke="rgba(255,255,255,.75)" stroke-width="2" fill="none" stroke-linejoin="round">
+                  <path d="M70 55 L360 125 L360 205 L70 275"/>
+                  <path d="M360 125 L430 125 M360 205 L430 205"/>
+                </g>
+                <path d="M70 55 L360 125 L360 205 L70 275 Z" fill="rgba(163,230,53,.07)"/>
+                <line x1="40" y1="165" x2="500" y2="165" stroke="rgba(255,255,255,.25)" stroke-dasharray="6 6"/>
+                <rect x="352" y="130" width="16" height="70" rx="3" fill="#a3e635" fill-opacity=".85"/>
+                <circle cx="360" cy="165" r="9" fill="#08110f" stroke="#a3e635" stroke-width="2"/>
+                <g stroke="#a3e635" stroke-width="1.2" fill="none" marker-start="url(#sa)" marker-end="url(#sa)">
+                  <line x1="38" y1="55" x2="38" y2="275"/>
+                  <line x1="70" y1="305" x2="360" y2="305"/>
+                  <line x1="468" y1="125" x2="468" y2="205"/>
+                </g>
+                <g stroke="rgba(163,230,53,.4)" stroke-width="1"><line x1="34" y1="55" x2="70" y2="55"/><line x1="34" y1="275" x2="70" y2="275"/><line x1="70" y1="275" x2="70" y2="312"/><line x1="360" y1="205" x2="360" y2="312"/><line x1="430" y1="125" x2="474" y2="125"/><line x1="430" y1="205" x2="474" y2="205"/></g>
+                <g font-family="DM Mono, monospace" font-size="13" fill="#fff">
+                  <text x="22" y="165" transform="rotate(-90 22 165)" text-anchor="middle">90 cm inlet</text>
+                  <text x="215" y="324" text-anchor="middle">80 cm length</text>
+                  <text x="476" y="170" font-size="12" text-anchor="start" fill="#fff">35 cm</text>
+                </g>
+                <g font-family="DM Mono, monospace" font-size="10.5" fill="rgba(255,255,255,.55)">
+                  <text x="360" y="232" text-anchor="middle">rotor 34.5 cm</text>
+                  <text x="360" y="246" text-anchor="middle">hub 7.5 cm</text>
+                  <text x="90" y="160" text-anchor="start">wind &rarr;</text>
+                </g>
+              </svg>
+            </div>
+            <p class="sp-note">Prototype values from the team's calculations. The drawing is schematic and not to scale.</p></div>
+        </div>
+
+        <div class="sp-specs">
+          <div class="sp-panel"><div class="sp-panel-h"><span>Solar panel</span><span>Datasheet</span></div>
+            <p class="sp-sub">Jinko Tiger Neo 66HL4M-BDV<small>600-625 W, 132 cells</small></p>
+            <table class="sp-t"><tr><th>Length</th><td>2382 <span>mm</span></td></tr><tr><th>Width</th><td>1134 <span>mm</span></td></tr><tr><th>Thickness</th><td>30 <span>mm</span></td></tr><tr><th>Weight</th><td>32.4 <span>kg</span></td></tr></table></div>
+          <div class="sp-panel"><div class="sp-panel-h"><span>Venturi duct</span><span>Prototype</span></div>
+            <p class="sp-sub">Conical, narrowing<small>Accelerates the airflow toward the rotor</small></p>
+            <table class="sp-t"><tr><th>Inlet diameter</th><td>90 <span>cm</span></td></tr><tr><th>Diameter at the rotor</th><td>35 <span>cm</span></td></tr><tr><th>Length</th><td>80 <span>cm</span></td></tr></table></div>
+          <div class="sp-panel"><div class="sp-panel-h"><span>Rotor</span><span>Prototype</span></div>
+            <p class="sp-sub">Five-blade, NACA 4412<small>Fixed angle of attack</small></p>
+            <table class="sp-t"><tr><th>Diameter</th><td>34.5 <span>cm</span></td></tr><tr><th>Hub diameter</th><td>7.5 <span>cm</span></td></tr><tr><th>Blade length</th><td>13.5 <span>cm</span></td></tr><tr><th>Angle of attack</th><td>6.5&deg;</td></tr></table></div>
+        </div>
+
+        <div class="sp-panel" style="margin-top:1.5rem"><div class="sp-panel-h"><span>Blade geometry by station</span><span>Prototype</span></div>
+          <div class="sp-scroll"><table class="sp-t blade"><thead><tr><th>Station</th><th>Radius</th><th>Twist</th><th>Chord</th><th>Max thickness</th></tr></thead><tbody>
+            <tr><th>Root (22%)</th><td>3.75 <span>cm</span></td><td>37.8&deg;</td><td>4.67 <span>cm</span></td><td>5.6 <span>mm</span></td></tr>
+            <tr><th>40%</th><td>6.90 <span>cm</span></td><td>27.7&deg;</td><td>5.22 <span>cm</span></td><td>6.26 <span>mm</span></td></tr>
+            <tr><th>60%</th><td>10.35 <span>cm</span></td><td>20.0&deg;</td><td>4.77 <span>cm</span></td><td>5.72 <span>mm</span></td></tr>
+            <tr><th>80%</th><td>13.80 <span>cm</span></td><td>14.8&deg;</td><td>4.13 <span>cm</span></td><td>4.96 <span>mm</span></td></tr>
+            <tr><th>Tip (100%)</th><td>17.25 <span>cm</span></td><td>11.2&deg;</td><td>3.57 <span>cm</span></td><td>4.28 <span>mm</span></td></tr>
+          </tbody></table></div></div>
       </div>
     </section>
 
@@ -873,6 +947,59 @@
         'Scroll to explore': 'مرّر للاستكشاف',
         // Facts
         'Hybrid system': 'نظام هجين', 'Renewable sources': 'مصادر متجددة', 'Energy thinking': 'تفكير في الطاقة', 'Graduation year': 'سنة التخرج',
+        'Specifications': 'المواصفات',
+        '3D model': 'نموذج ثلاثي الأبعاد',
+        'SolidWorks': 'سوليد ووركس',
+        'Duct inlet to throat': 'من مدخل الأنبوب إلى عنق المروحة',
+        'Rotor diameter': 'قطر المروحة',
+        'NACA 4412 profile': 'قطاع NACA 4412',
+        'blades': 'ريش',
+        'W': 'واط',
+        'Solar panel': 'اللوح الشمسي',
+        'Datasheet': 'ورقة البيانات',
+        'Prototype': 'النموذج التجريبي',
+        'Jinko Tiger Neo 66HL4M-BDV': 'Jinko Tiger Neo 66HL4M-BDV',
+        '600-625 W, 132 cells': '600-625 واط، 132 خلية',
+        'Length': 'الطول',
+        'Width': 'العرض',
+        'Thickness': 'السمك',
+        'Weight': 'الوزن',
+        'mm': 'مم',
+        'cm': 'سم',
+        'kg': 'كجم',
+        'Venturi duct': 'أنبوب الفنتوري',
+        'Conical, narrowing': 'مخروطي متناقص',
+        'Accelerates the airflow toward the rotor': 'يسرّع تدفق الهواء نحو المروحة',
+        'Inlet diameter': 'قطر المدخل',
+        'Diameter at the rotor': 'القطر عند المروحة',
+        'Rotor': 'المروحة',
+        'Five-blade, NACA 4412': 'خمس ريش، NACA 4412',
+        'Fixed angle of attack': 'زاوية هجوم ثابتة',
+        'Diameter': 'القطر',
+        'Hub diameter': 'قطر السرة',
+        'Blade length': 'طول الريشة',
+        'Angle of attack': 'زاوية الهجوم',
+        'Duct and rotor, side section': 'قطاع جانبي للأنبوب والمروحة',
+        'Prototype values from the team\'s calculations. The drawing is schematic and not to scale.': 'قيم النموذج التجريبي من حسابات الفريق. الرسم توضيحي وليس بمقياس رسم.',
+        'Blade geometry by station': 'هندسة الريشة عند كل مقطع',
+        'Station': 'المقطع',
+        'Radius': 'نصف القطر',
+        'Twist': 'الفتل',
+        'Chord': 'عرض الريشة',
+        'Max thickness': 'أقصى سمك',
+        'Root (22%)': 'الجذر (22%)',
+        'Tip (100%)': 'الطرف (100%)',
+        '90 cm inlet': 'المدخل 90 سم',
+        '80 cm length': 'الطول 80 سم',
+        '35 cm': '35 سم',
+        'rotor 34.5 cm': 'المروحة 34.5 سم',
+        'hub 7.5 cm': 'السرة 7.5 سم',
+        'wind →': 'الرياح ←',
+        'Fixed vertical airfoils guide the wind into a narrowing conical duct. A five-blade rotor at the throat drives the generator, and a tilted solar panel sits on the top plate. Duct and rotor values are the dimensions of the team\'s prototype. Panel values come from the manufacturer datasheet.': 'تقوم أجنحة هوائية رأسية ثابتة بتوجيه الرياح داخل أنبوب مخروطي متناقص، وتدير مروحة بخمس ريش عند العنق المولّد، بينما يستقر لوح شمسي مائل فوق اللوحة العلوية. قيم الأنبوب والمروحة هي أبعاد النموذج التجريبي للفريق، وقيم اللوح من ورقة بيانات المصنّع.',
+        'Dimensions': 'الأبعاد',
+        'Overall length (approx.)': 'الطول الكلي (تقريبًا)',
+        'Overall width (approx.)': 'العرض الكلي (تقريبًا)',
+        'm': 'م',
         // About
         '01 / The project': '01 / المشروع',
         'E-R brings solar photovoltaic panels and a wind turbine into one coordinated renewable energy system. By combining sources with different generation patterns, our graduation project explores how a hybrid setup can improve energy availability and make better use of the resources around it.': 'يجمع E-R بين الألواح الشمسية الكهروضوئية وتوربينة رياح في منظومة طاقة متجددة واحدة متناسقة. ومن خلال الدمج بين مصادر تختلف أنماط توليدها، يستكشف مشروع تخرجنا كيف يمكن للنظام الهجين أن يحسّن توافر الطاقة ويستفيد أكثر من الموارد المحيطة.',
@@ -951,6 +1078,7 @@
         roadmap: 'التقدّم، <span class="text-leaf">في حركة.</span>',
         contact: 'عندك فكرة لامعة؟ <span class="text-leaf">لنتحدث.</span>',
         manifesto: 'قوّتان — <em>الشمس</em> و<em>الرياح</em> — تعملان كنظام هجين واحد، لتصبح الطاقة النظيفة أكثر <em>اعتمادية</em> وأكثر <em>كفاءة</em> وأكثر <em>إتاحة</em>.',
+        dimensions: 'أبعاد <span class="text-leaf">المشروع.</span>',
         pillars: 'أربعة محاور، <span class="text-leaf">نظام واحد.</span>'
       };
       const ATTR = {
