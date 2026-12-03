@@ -409,7 +409,7 @@
         <span class="leading-tight"><span class="block font-display text-sm font-semibold tracking-wide">ENCEMA REVOLUTION</span><span class="mt-1 block font-mono text-[9px] tracking-[.24em] text-muted">HYBRID ENERGY TEAM</span></span>
       </a>
       <div id="nav-menu" class="absolute left-0 right-0 top-[72px] hidden border-b border-white/10 bg-ink/95 px-5 py-5 backdrop-blur-xl md:static md:flex md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0">
-        <a class="nav-link" href="#about">Project</a><a class="nav-link" href="#team">Team</a><a class="nav-link" href="#roadmap">Roadmap</a><a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-link" href="#about">Project</a><a class="nav-link" href="#dimensions">Dimensions</a><a class="nav-link" href="#team">Team</a><a class="nav-link" href="#roadmap">Roadmap</a><a class="nav-link" href="#contact">Contact</a>
         <a href="#about" class="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-leaf px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-lime-300 md:mt-0">Explore project <span aria-hidden="true">↗</span></a>
       </div>
       <div class="flex items-center gap-3"><button type="button" class="lang-btn" data-lang-toggle aria-label="Switch language to Arabic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></svg><span class="lang-label" lang="ar">العربية</span></button><button id="menu-toggle" class="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-white md:hidden" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-menu"><span class="text-xl leading-none">☰</span></button></div>
@@ -595,6 +595,39 @@
           <div class="flex gap-4 rounded-xl border border-white/[.07] p-5"><span class="font-mono text-xs text-leaf">A</span><div><h3 class="text-sm font-semibold">Dual-source generation</h3><p class="mt-1 text-xs leading-5 text-muted">Harness sunlight and moving air in a shared system.</p></div></div>
           <div class="flex gap-4 rounded-xl border border-white/[.07] p-5"><span class="font-mono text-xs text-leaf">B</span><div><h3 class="text-sm font-semibold">Integrated monitoring</h3><p class="mt-1 text-xs leading-5 text-muted">Track system behavior and evaluate performance.</p></div></div>
           <div class="flex gap-4 rounded-xl border border-white/[.07] p-5"><span class="font-mono text-xs text-leaf">C</span><div><h3 class="text-sm font-semibold">Designed to evolve</h3><p class="mt-1 text-xs leading-5 text-muted">Build a foundation for future tests and improvements.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dimensions" class="scroll-mt-24 px-5 py-24 sm:px-8 sm:py-32">
+      <style>
+        .dim-wrap{max-width:80rem;margin:0 auto}
+        .dim-grid{display:grid;gap:2.5rem;margin-top:2.5rem}
+        @media(min-width:1024px){.dim-grid{grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:start}}
+        .dim-fig{border:1px solid rgba(255,255,255,.08);border-radius:1.25rem;overflow:hidden;background:#fff}
+        .dim-fig img{display:block;width:100%;height:auto}
+        .dim-cap{margin-top:.75rem;font-size:.75rem;color:rgba(255,255,255,.5);line-height:1.5}
+        .dim-card{border:1px solid rgba(255,255,255,.08);border-radius:1rem;padding:1.25rem;margin-bottom:1rem;background:rgba(255,255,255,.02)}
+        .dim-card h3{font-weight:600;margin-bottom:.6rem}
+        .dim-table{width:100%;border-collapse:collapse;font-size:.875rem}
+        .dim-table th{text-align:left;font-weight:500;color:rgba(255,255,255,.55);padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.06)}
+        .dim-table td{text-align:right;font-family:"DM Mono",monospace;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.06)}
+        [dir=rtl] .dim-table th{text-align:right}[dir=rtl] .dim-table td{text-align:left}
+      </style>
+      <div class="dim-wrap">
+        <p class="section-kicker">02b / Dimensions</p>
+        <h2 class="section-title">Project <span class="text-leaf">dimensions.</span></h2>
+        <p class="mt-5 max-w-2xl leading-7 text-muted">A rooftop unit that guides wind through three fixed vertical airfoils into a conical duct, where a five-blade rotor drives the generator. A tilted solar panel sits on the top plate. All values below come from the team's design calculations and the panel datasheet.</p>
+        <div class="dim-grid">
+          <div><div class="dim-fig"><img src="images/project-3d.webp" alt="3D model of the hybrid unit: base duct, three vertical airfoils and a tilted solar panel on top" loading="lazy" /></div><p class="dim-cap">3D model of the hybrid unit (SolidWorks).</p></div>
+          <div>
+            <div class="dim-card"><h3>Solar panel <span class="text-muted" style="font-weight:400">Jinko Tiger Neo 66HL4M-BDV, 600-625 W</span></h3>
+              <table class="dim-table"><tr><th>Length</th><td>2382 mm</td></tr><tr><th>Width</th><td>1134 mm</td></tr><tr><th>Thickness</th><td>30 mm</td></tr><tr><th>Weight</th><td>32.4 kg</td></tr><tr><th>Cells</th><td>132</td></tr></table></div>
+            <div class="dim-card"><h3>Venturi duct</h3>
+              <table class="dim-table"><tr><th>Shape</th><td>Conical, narrowing</td></tr><tr><th>Inlet diameter</th><td>90 cm</td></tr><tr><th>Diameter at the rotor</th><td>35 cm</td></tr><tr><th>Duct length</th><td>80 cm</td></tr></table></div>
+            <div class="dim-card"><h3>Rotor</h3>
+              <table class="dim-table"><tr><th>Diameter</th><td>34.5 cm</td></tr><tr><th>Hub diameter</th><td>7.5 cm</td></tr><tr><th>Blade length</th><td>13.5 cm</td></tr><tr><th>Blades</th><td>5</td></tr><tr><th>Blade profile</th><td>NACA 4412</td></tr><tr><th>Angle of attack</th><td>6.5&deg;</td></tr></table></div>
+          </div>
         </div>
       </div>
     </section>
